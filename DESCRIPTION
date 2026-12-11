@@ -1,0 +1,10 @@
+Package: marblestoops
+Title: Marble Stoops: Baltimore Civic Textbook and Reference Manual
+Version: 0.1.0
+Description: A bounded, asset-based community development (ABCD) civic textbook and reference manual for Baltimore City, built with Quarto and R.
+Imports:
+    knitr,
+    rmarkdown,
+    xml2,
+    ggplot2
+Encoding: UTF-8

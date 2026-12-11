@@ -1,0 +1,22 @@
+---
+title: "Chapter 2"
+description: "How Baltimore City government divides power among the Mayor, City Council, Comptroller, Board of Estimates, and voters."
+---
+
+## Overview
+
+Understanding who holds authority—and where public accountability lives—is essential to following decisions from introduction to implementation. This chapter maps Baltimore's executive, legislative, and fiscal offices, including how the Mayor, City Council, Comptroller, and Board of Estimates interact.
+
+*Chapter narrative in development.*
+
+## Key Civic Concepts
+
+- The structure and voting balance of the {{< glossary "Board of Estimates" >}}, and the independent role of the {{< glossary "Comptroller" >}}.
+- Checks and balances between branches: mayoral {{< glossary "veto" >}} power, Council {{< glossary "confirmation" >}} of agency heads, and the scope of an {{< glossary "executive order" >}}.
+- How structural changes reach voters through a Council referral, a {{< glossary "Charter Commission" >}} recommendation, or a citizen {{< glossary "petition" >}}—and how {{< glossary "redistricting" >}} shapes representation ahead of a {{< glossary "municipal election year" >}}.
+
+## Primary Charter & Ballot Connections
+
+- Review Articles III, IV, V, and VI in the [Baltimore City Charter](../charter/index.qmd) covering the City Council, Mayor, Comptroller, and Board of Estimates.
+- Compare 2024 and 2026 governance measures—including Police Department control, City Council size, and Board of Estimates reform—in the [Ballot Archive](../ballots/index.qmd).
+- Look up governance definitions in the [Civic Glossary](../glossary.qmd).

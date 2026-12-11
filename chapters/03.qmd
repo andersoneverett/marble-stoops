@@ -1,0 +1,22 @@
+---
+title: "Chapter 3"
+description: "Following the money in Baltimore: the annual budget calendar, property taxes, general obligation bonds, and dedicated funds."
+---
+
+## Overview
+
+Public budgets turn civic priorities into concrete investments. This chapter unpacks how Baltimore raises revenue, schedules its annual budget, borrows money for long-term projects, and sets aside dedicated funds for housing, schools, and families.
+
+*Chapter narrative in development.*
+
+## Key Civic Concepts
+
+- How the city's {{< glossary "fiscal year" >}} works, from {{< glossary "revenue estimates" >}} and {{< glossary "preliminary budget hearings" >}} to setting rules for the {{< glossary "emergency fund" >}}.
+- Borrowing for long-term assets: how a municipal {{< glossary "bond" >}} finances the {{< glossary "capital improvement program" >}}, and why a city's {{< glossary "bond rating" >}} and {{< glossary "debt burden" >}} affect long-term costs.
+- Dedicated funding streams tied to {{< glossary "taxable property value" >}} or state programs, including {{< glossary "Highway User Revenue" >}}, the {{< glossary "Affordable Housing Trust Fund" >}}, the {{< glossary "21st Century Schools initiative" >}}, and the {{< glossary "Community Repair and Reinvestment Fund" >}}.
+
+## Primary Charter & Ballot Connections
+
+- Read Article VI of the [Baltimore City Charter](../charter/index.qmd) for Baltimore's budget and fiscal rules.
+- Examine the 2024 and 2026 bond packages (Questions A–D) and dedicated-fund charter amendments in the [Ballot Archive](../ballots/index.qmd).
+- Look up budget and borrowing definitions in the [Civic Glossary](../glossary.qmd).

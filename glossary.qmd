@@ -1,0 +1,16 @@
+---
+title: "Civic Glossary"
+subtitle: "Plain-language definitions for Baltimore City governance, budget, and ballot terms."
+description: "Searchable A–Z civic glossary defining Baltimore City Charter, budget, bond, contracting, and election terms in plain English."
+page-layout: article
+body-classes: top-level
+---
+
+Baltimore ballot questions, City Charter provisions, and budget documents rely on specialized legal and financial terms. Use this searchable A–Z glossary to look up what they mean in plain language.
+
+```{r}
+#| label: glossary-directory
+#| results: asis
+source("R/publication.R")
+glossary_directory()
+```

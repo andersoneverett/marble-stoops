@@ -1,0 +1,22 @@
+---
+title: "Chapter 1"
+description: "Starting from neighborhood strengths: how Baltimore's physical, institutional, and civic assets anchor community life."
+---
+
+## Overview
+
+Every Baltimore block begins with assets already in place—rowhouse architecture, anchor institutions, neighborhood associations, parks, libraries, and public infrastructure held in common. This chapter introduces an asset-based community development (ABCD) approach to reading Baltimore City government from the front stoop outward.
+
+*Chapter narrative in development.*
+
+## Key Civic Concepts
+
+- How the {{< glossary "city charter" >}} serves as Baltimore's foundational framework alongside everyday laws in the {{< glossary "city code" >}}.
+- How residents distinguish between a {{< glossary "charter amendment" >}} decided at the ballot box and an {{< glossary "ordinance" >}} enacted by the City Council.
+- Why public assets—from {{< glossary "dedicated public park use" >}} along the waterfront to local {{< glossary "minor privileges" >}} on neighborhood sidewalks—depend on clear civic stewardship.
+
+## Primary Charter & Ballot Connections
+
+- Browse the full [Baltimore City Charter](../charter/index.qmd) to see how city powers and public property protections are structured.
+- Explore the [Ballot Archive](../ballots/index.qmd) to review how voters have weighed in on neighborhood development, parks, and housing.
+- Look up additional legal and civic definitions in the [Civic Glossary](../glossary.qmd).

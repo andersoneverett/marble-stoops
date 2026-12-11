@@ -1,0 +1,49 @@
+---
+title: "Marble Stoops"
+subtitle: "An asset-based civic textbook and reference manual for Baltimore City."
+description: "Marble Stoops is a bounded civic textbook and reference manual for Baltimore City—bringing together neighborhood assets, the City Charter, plain-language ballot archives, and a civic glossary."
+page-layout: article
+body-classes: top-level
+---
+
+In the nineteenth century, Baltimore builders quarried bright white marble from Baltimore County and set three or four steps in front of thousands of rowhouses. Those marble stoops were built to welcome residents, signal neighborhood pride, and turn the edge between home and street into a shared public porch. For generations, neighbors have kept them swept and scrubbed—and sat on them to watch the block, trade news, and take care of one another.
+
+**Marble Stoops** starts from that same front-step view. Using the lens of **asset-based community development (ABCD)**, this field manual begins with what Baltimore neighborhoods already hold: physical infrastructure, public parks and libraries, anchor institutions, civic associations, and a governing charter that belongs to residents. Before asking what is missing, we map what is already here, how decisions are made, and where residents can step in.
+
+## Chapter Map {#chapter-map}
+
+::: {.chapter-map}
+- **[Chapter 1](chapters/01.qmd)** — Neighborhood assets, shared public space, and reading Baltimore from the stoop outward.
+- **[Chapter 2](chapters/02.qmd)** — How Baltimore City government divides power among the Mayor, City Council, Comptroller, Board of Estimates, and voters.
+- **[Chapter 3](chapters/03.qmd)** — Following the money: budgets, property taxes, general obligation bonds, and dedicated funds.
+- **[Chapter 4](chapters/04.qmd)** — Public works, city contracting, utilities, franchises, and neighborhood physical assets.
+- **[Chapter 5](chapters/05.qmd)** — Reading election results carefully and tracking what happens after voters decide, including the 2026 Baltimore City ballot snapshot.
+:::
+
+## Reference Appendices {#reference-appendices}
+
+::: {.chapter-map .appendix-map}
+- **[Ballot Archive](ballots/index.qmd)** — Plain-language guides, official wording, arguments on both sides, and sourced results for 2024 and 2026 Baltimore City ballot questions.
+- **[City Charter](charter/index.qmd)** — A readable, searchable edition of all eleven articles of the Baltimore City Charter.
+- **[Civic Glossary](glossary.qmd)** — Plain-language A–Z definitions for Baltimore governance, budget, contracting, and election terms.
+:::
+
+## Current Ballot Snapshot {#start-with-what-was-on-our-ballot}
+
+```{r}
+#| label: featured-ballot
+#| results: asis
+source("R/publication.R")
+featured_ballot()
+```
+
+[Browse the full Ballot Archive](ballots/index.qmd), including the 2024 and 2026 Baltimore City questions. Each question page keeps plain-language explanations, ballot origins, official wording, and results together.
+
+## Why Follow-Through Matters {#a-result-isnt-the-whole-story}
+
+A ballot result tells us what voters authorized or rejected. It does not, by itself, show that a project is built, bonds have been issued, an ordinance has been passed, or money has been spent. As you read the chapters and appendices, keep four practical questions in view:
+
+- Who is responsible for the next decision?
+- What deadlines, ordinances, budgets, or other steps does the measure call for?
+- What public records would show what actually happened?
+- Where is there an opportunity for residents and neighborhood groups to ask questions or take part?

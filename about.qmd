@@ -1,0 +1,39 @@
+---
+title: "About Marble Stoops"
+subtitle: "A bounded civic textbook and reference manual for Baltimore City."
+description: "About Marble Stoops: its asset-based community development framework, editorial standards, ballot sources, and informational scope."
+page-layout: article
+body-classes: top-level
+---
+
+**Marble Stoops** is a love letter to Baltimore—a structured, bounded civic field manual rather than a daily breaking-news feed. Everett Anderson writes and maintains the project independently of city government, political campaigns, and developers.
+
+## An Asset-Based Approach
+
+Too much coverage of Baltimore starts only with deficits. Marble Stoops uses **asset-based community development (ABCD)** as its organizing frame: starting with the physical, institutional, and civic assets Baltimore neighborhoods already hold—from rowhouse blocks, libraries, and waterfront parks to the City Charter, dedicated public funds, and the ballot box itself.
+
+Rather than publishing an endless stream of blog posts, the site is organized like a textbook: five core chapters paired with permanent reference appendices ([Ballot Archive](ballots/index.qmd), [City Charter](charter/index.qmd), and [Civic Glossary](glossary.qmd)).
+
+## What The Reference Appendices Cover
+
+The [Ballot Archive](ballots/index.qmd) covers Baltimore City Questions A–H from the 2024 general election and Questions A–I from the 2026 general election. Statewide questions and candidate directories are outside the current scope. Each guide explains the choices without telling readers how to vote, bringing together plain-language summaries, official wording, measure types, topics, ballot origins, and sourced results.
+
+The [City Charter](charter/index.qmd) provides a readable, searchable copy of the Charter built directly from the City of Baltimore Law Library's published XML release.
+
+## Sources And Standards {#editorial-standards}
+
+Factual explanations, arguments, and election results link directly to the public records and reporting behind them, and official ballot wording is preserved as published. Ballot origin identifies the formal route to the ballot (City Council referral or citizen petition), not an endorsement.
+
+## Understanding Results
+
+Unofficial and Certified describe the status of the election source. Neither label means a measure has been implemented. The 2024 City records use final official returns and are recorded as Certified; the 2026 records are an Unofficial snapshot.
+
+Checked dates identify when a source was reviewed, not when results were certified. When counts are supplied, displayed vote shares use For plus Against votes, not all ballots. Missing counts are not zero. Passage authorizes next steps; it does not establish bond issuance, spending, or completed projects.
+
+## Informational Purpose & Non-Legal-Advice Notice
+
+Marble Stoops is provided for general civic education and reference only. Nothing on this site is legal advice, financial advice, or an official publication of the Mayor and City Council of Baltimore or the State of Maryland. For official legal text, always consult the City of Baltimore Law Library and the Maryland State Board of Elections.
+
+## Corrections
+
+Text, results, and source records are maintained manually rather than through a live election feed. If a substantive mistake is corrected, the affected page will note what changed and when.

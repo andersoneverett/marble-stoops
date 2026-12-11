@@ -1,0 +1,29 @@
+---
+title: "Privacy Policy"
+subtitle: "What this site collects and why."
+description: "Marble Stoops is a non-commercial civic textbook and reference manual that does not use analytics trackers, advertising scripts, or tracking cookies."
+page-layout: article
+body-classes: top-level
+---
+
+Last updated December 11, 2026.
+
+Marble Stoops is an independent, non-commercial civic textbook and reference manual maintained by Everett Anderson. The site has no user accounts, forms, or comments, and it never asks for your name, email address, or other personal information.
+
+## No Analytics Or Tracking Cookies
+
+This site does not currently use analytics trackers, advertising scripts, or tracking cookies. Your visit is not recorded, profiled, or shared with third-party analytics or ad networks.
+
+Your browser may store a local display preference if you toggle light or dark mode. That setting stays on your device.
+
+## Hosting Logs
+
+This site is hosted on GitHub Pages. Like most web hosts, GitHub may keep standard technical access logs (such as IP addresses and requested pages) for security and reliability under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+## External Links
+
+Chapters, ballot guides, and Charter pages link to external government records, election boards, and local news reports. When you follow a link to another website, that site's own privacy policy applies.
+
+## Changes
+
+If privacy-friendly traffic measurement is ever added in the future, this page will be updated before it goes live, and the date at the top will change with it.

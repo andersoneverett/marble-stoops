@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andersoneverett.github.io/marble-stoops/sitemap.xml

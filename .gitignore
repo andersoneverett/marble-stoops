@@ -1,0 +1,13 @@
+/.quarto/
+/_freeze/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+
+/docs/
+/charter/
+/ballots/*/question-*/
+
+**/*.quarto_ipynb

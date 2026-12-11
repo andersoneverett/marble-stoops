@@ -1,0 +1,32 @@
+---
+title: "Chapter 5"
+description: "Reading election results and tracking follow-through: a snapshot of the 2026 Baltimore City ballot and what happens after voters decide."
+---
+
+## Overview
+
+An election result tells us what voters authorized or rejected. It does not, by itself, show that a project is built, bonds have been issued, an ordinance has been passed, or money has been spent. This chapter examines how to read election snapshots carefully and trace what happens after votes are counted.
+
+## 2026 Results Snapshot: All Nine City Questions Passed
+
+*Recorded November 8, 2026.*
+
+All nine Baltimore City questions on the 2026 ballot passed in the {{< glossary "unofficial returns" >}} the State Board of Elections had posted as of November 7.
+
+Support ran from about 63% on Question E (contract bidding and awards) to about 86% on Question B (school facilities). The four {{< glossary "bond" display="bond questions" >}}, A through D, each drew roughly 83% to 86%. The five {{< glossary "charter amendment" display="charter amendments" >}}, E through I, ranged from about 63% to 77%, with Question I (the Baltimore Baby Fund) at about 70%.
+
+These shares count For and Against votes only, and the results are unofficial. They are not a certification. Passing also does not mean anything has been built, borrowed, or spent; it means voters authorized the next steps.
+
+The numbers come from the [Maryland State Board of Elections unofficial results](https://elections.maryland.gov/elections/2026/general_Results/gen_qresults_2026_by_county_3.html), last checked November 8, 2026.
+
+## Key Civic Concepts
+
+- Why {{< glossary "unofficial returns" >}} differ from certified final results, and why voter approval authorizes—rather than completes—a project or reform.
+- How implementation shifts from the ballot box to a follow-up {{< glossary "ordinance" >}}, an {{< glossary "executive order" >}}, or a ruling from the {{< glossary "Supreme Court of Maryland" >}} when legal challenges arise.
+- Questions residents can track after any vote: who holds the next decision, which deadlines apply (such as 2026, 2028, and 2029 effective dates), and what public records show follow-through.
+
+## Primary Charter & Ballot Connections
+
+- Read each question's official wording, what it would do if approved, and the arguments on both sides in the [Ballot Archive](../ballots/index.qmd).
+- Trace the underlying Charter provisions affected by the 2024 and 2026 votes in the [Baltimore City Charter](../charter/index.qmd).
+- Look up election and implementation terms in the [Civic Glossary](../glossary.qmd).

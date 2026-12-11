@@ -1,0 +1,144 @@
+project:
+  type: website
+  output-dir: docs
+  execute-dir: project
+  resources:
+    - robots.txt
+  pre-render:
+    - Rscript scripts/check.R
+    - Rscript scripts/test_publication.R
+  render:
+    - index.qmd
+    - about.qmd
+    - privacy.qmd
+    - glossary.qmd
+    - chapters/*.qmd
+    - ballots/index.qmd
+    - ballots/*/question-*/index.qmd
+    - charter/*.qmd
+glossary:
+  path: glossary.yml
+  popup: click
+  show: true
+website:
+  title: "Marble Stoops"
+  site-url: "https://andersoneverett.github.io/marble-stoops"
+  description: "An asset-based civic textbook and reference manual for Baltimore City—chapters, ballot archive, City Charter, and civic glossary."
+  open-graph: true
+  navbar:
+    background: "#20272B"
+    foreground: "#FFFFFF"
+    title: "Marble Stoops"
+    search: true
+    left:
+      - href: index.qmd
+        text: Home
+      - href: chapters/01.qmd
+        text: Chapters
+      - href: ballots/index.qmd
+        text: Ballot Archive
+      - href: charter/index.qmd
+        text: City Charter
+      - href: glossary.qmd
+        text: Glossary
+      - href: about.qmd
+        text: About
+  search:
+    location: navbar
+    type: overlay
+  sidebar:
+    - id: chapters
+      title: "Chapters"
+      style: docked
+      contents:
+        - text: "Chapter 1"
+          href: chapters/01.qmd
+        - text: "Chapter 2"
+          href: chapters/02.qmd
+        - text: "Chapter 3"
+          href: chapters/03.qmd
+        - text: "Chapter 4"
+          href: chapters/04.qmd
+        - text: "Chapter 5"
+          href: chapters/05.qmd
+    - id: charter
+      title: "Baltimore City Charter"
+      style: docked
+      contents:
+        - text: "Charter Home"
+          href: charter/index.qmd
+        - charter/article-01.qmd
+        - charter/article-02.qmd
+        - charter/article-03.qmd
+        - charter/article-04.qmd
+        - charter/article-05.qmd
+        - charter/article-06.qmd
+        - charter/article-07.qmd
+        - charter/article-08.qmd
+        - charter/article-09.qmd
+        - charter/article-10.qmd
+        - charter/article-11.qmd
+  page-footer:
+    left: '© `<span id="bb-year">2026</span>`{=html} Marble Stoops'
+    right:
+      - text: Privacy Policy
+        href: privacy.qmd
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [darkly, styles.scss]
+    toc: false
+    lang: en
+    link-external-newwindow: true
+    include-after-body:
+      - text: |
+          <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            var el = document.getElementById("bb-year");
+            if (el) el.textContent = String(new Date().getFullYear());
+
+            function closeGlossaries(except) {
+              document.querySelectorAll("button.glossary.is-open").forEach(function (btn) {
+                if (btn !== except) {
+                  btn.classList.remove("is-open", "align-right");
+                  btn.setAttribute("aria-expanded", "false");
+                }
+              });
+            }
+
+            document.addEventListener("click", function (event) {
+              var btn = event.target.closest("button.glossary");
+              if (!btn) {
+                closeGlossaries(null);
+                return;
+              }
+              if (event.target.closest(".def")) return;
+              var wasOpen = btn.classList.contains("is-open");
+              closeGlossaries(btn);
+              if (wasOpen) {
+                btn.classList.remove("is-open", "align-right");
+                btn.setAttribute("aria-expanded", "false");
+              } else {
+                btn.classList.add("is-open");
+                btn.setAttribute("aria-expanded", "true");
+                var def = btn.querySelector(".def");
+                if (def) {
+                  var rect = def.getBoundingClientRect();
+                  if (rect.right > window.innerWidth - 12) {
+                    btn.classList.add("align-right");
+                  }
+                }
+              }
+            });
+
+            document.addEventListener("keydown", function (event) {
+              if (event.key === "Escape") closeGlossaries(null);
+            });
+          });
+          </script>
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
