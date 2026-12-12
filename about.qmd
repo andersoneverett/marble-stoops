@@ -26,7 +26,7 @@ Factual explanations, arguments, and election results link directly to the publi
 
 ## Understanding Results
 
-Unofficial and Certified describe the status of the election source. Neither label means a measure has been implemented. The 2024 City records use final official returns and are recorded as Certified; the 2026 records are an Unofficial snapshot.
+Unofficial and Certified describe the status of the election source. Neither label means a measure has been implemented. Both the 2024 and 2026 City records use final official returns from the Maryland State Board of Elections and are recorded as Certified.
 
 Checked dates identify when a source was reviewed, not when results were certified. When counts are supplied, displayed vote shares use For plus Against votes, not all ballots. Missing counts are not zero. Passage authorizes next steps; it does not establish bond issuance, spending, or completed projects.
 

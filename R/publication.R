@@ -38,6 +38,9 @@ ballot_columns <- c("cycle_id", "year", "election_type", "election_date", "title
 measure_types <- c("Bond", "Charter Change")
 measure_proposers <- c("City Council", "Citizen Petition")
 measure_topics <- c("Housing", "Schools", "Neighborhood Development", "Infrastructure", "Budget And Spending", "Government Structure", "Public Utilities", "Families And Children", "Contracting")
+dataset_columns <- c("dataset_id", "title", "chapter", "file_path", "source_id", "unit_of_analysis", "snapshot_date", "status", "notes")
+dataset_required <- c("dataset_id", "title", "chapter", "file_path", "source_id", "unit_of_analysis", "snapshot_date", "status")
+dataset_statuses <- c("active", "planned", "archived")
 
 read_measures <- function(cycle_id = NULL) {
   m <- read_data("measures")
@@ -49,6 +52,44 @@ read_measures <- function(cycle_id = NULL) {
 published_ballots <- function() {
   b <- read_data("ballots"); b <- b[b$published == "true", , drop = FALSE]
   b[order(b$election_date, decreasing = TRUE), , drop = FALSE]
+}
+
+# Supplemental dataset registry (data/datasets.csv) and loader for processed .csv / .rds datasets.
+read_datasets <- function(status = NULL, path = file.path("data", "datasets.csv")) {
+  if (!file.exists(path)) stop("Dataset registry not found: ", path)
+  d <- read.csv(
+    path,
+    stringsAsFactors = FALSE,
+    colClasses = "character",
+    na.strings = NULL,
+    check.names = FALSE,
+    fileEncoding = "UTF-8"
+  )
+  if (!is.null(status)) {
+    bad <- setdiff(status, dataset_statuses)
+    if (length(bad)) stop("Unknown dataset status: ", paste(bad, collapse = ", "))
+    d <- d[d$status %in% status, , drop = FALSE]
+  }
+  rownames(d) <- NULL
+  d
+}
+
+read_dataset <- function(dataset_id, registry = NULL) {
+  d <- if (is.null(registry)) read_datasets() else registry
+  row <- d[d$dataset_id == dataset_id, , drop = FALSE]
+  if (nrow(row) != 1L) stop("Expected exactly one dataset in data/datasets.csv for dataset_id = '", dataset_id, "'")
+  fp <- row$file_path[1]
+  if (!nzchar(fp) || !file.exists(fp)) {
+    stop("Dataset file not found for '", dataset_id, "': ", fp)
+  }
+  ext <- tolower(tools::file_ext(fp))
+  if (identical(ext, "csv")) {
+    return(read.csv(fp, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8"))
+  }
+  if (identical(ext, "rds")) {
+    return(readRDS(fp))
+  }
+  stop("Unsupported dataset format for '", dataset_id, "': ", fp, " (expected .csv or .rds)")
 }
 
 # Reads flat `term: "definition"` entries from glossary.yml (with base-R fallback if yaml pkg is absent).
@@ -297,8 +338,164 @@ measure_sources <- function(m, s = read_data("sources")) {
   raw_html_block(paste0("<ul>", paste(items, collapse = ""), "</ul>"))
 }
 
-# One full page for one measure, in priority order: result, official question, what it would do, arguments, sources.
-# Rendered directly into static Markdown/HTML by scripts/build_measures.R.
+measure_effect_heading <- function(outcome) {
+  if (!nzchar(outcome)) return("What It Would Do")
+  if (identical(outcome, "Failed")) return("What It Would Have Done")
+  "What It Does"
+}
+
+parse_bond_dollars <- function(text) {
+  out <- rep(NA_real_, length(text))
+  for (i in seq_along(text)) {
+    m <- regexec("\\$([0-9,]+(?:\\.[0-9]+)?)\\s*(million|billion)?", text[i], ignore.case = TRUE, perl = TRUE)
+    hits <- regmatches(text[i], m)[[1]]
+    if (length(hits) >= 2L && nzchar(hits[2])) {
+      val <- as.numeric(gsub(",", "", hits[2], fixed = TRUE))
+      unit <- if (length(hits) >= 3L) tolower(hits[3]) else ""
+      mult <- if (identical(unit, "billion")) 1e9 else if (identical(unit, "million")) 1e6 else 1
+      out[i] <- val * mult
+    }
+  }
+  out
+}
+
+# Filters measures cleanly for textbook chapters using the existing 18-column measures.csv schema.
+filter_measures <- function(cycle_id = NULL, type = NULL, proposer = NULL, topic = NULL, outcome = NULL, measures = NULL) {
+  m <- if (is.null(measures)) read_measures() else measures
+  if (!is.null(cycle_id)) {
+    m <- m[m$cycle_id %in% cycle_id, , drop = FALSE]
+  }
+  if (!is.null(type)) {
+    bad <- setdiff(type, measure_types)
+    if (length(bad)) stop("Unknown measure type: ", paste(bad, collapse = ", "))
+    m <- m[m$type %in% type, , drop = FALSE]
+  }
+  if (!is.null(proposer)) {
+    bad <- setdiff(proposer, measure_proposers)
+    if (length(bad)) stop("Unknown proposer: ", paste(bad, collapse = ", "))
+    m <- m[m$proposer %in% proposer, , drop = FALSE]
+  }
+  if (!is.null(topic)) {
+    bad <- setdiff(topic, measure_topics)
+    if (length(bad)) stop("Unknown topic: ", paste(bad, collapse = ", "))
+    keep <- vapply(m$topics, function(x) {
+      any(trimws(strsplit(x, ";", fixed = TRUE)[[1]]) %in% topic)
+    }, logical(1))
+    m <- m[keep, , drop = FALSE]
+  }
+  if (!is.null(outcome)) {
+    bad <- setdiff(outcome, c("Passed", "Failed", ""))
+    if (length(bad)) stop("Unknown outcome: ", paste(bad, collapse = ", "))
+    m <- m[m$outcome %in% outcome, , drop = FALSE]
+  }
+  if (nrow(m)) {
+    m <- m[order(m$cycle_id, m$letter), , drop = FALSE]
+    rownames(m) <- NULL
+  }
+  m
+}
+
+# Summarizes measures by cycle_id, type, and proposer for Chapter 4 and Chapter 5 tables/charts.
+summarize_measures <- function(measures = read_measures()) {
+  empty <- data.frame(
+    cycle_id = character(),
+    type = character(),
+    proposer = character(),
+    n_measures = integer(),
+    n_passed = integer(),
+    n_failed = integer(),
+    n_pending = integer(),
+    bond_dollars = numeric(),
+    bond_millions = numeric(),
+    stringsAsFactors = FALSE
+  )
+  if (!nrow(measures)) return(empty)
+  keys <- paste(measures$cycle_id, measures$type, measures$proposer, sep = "\r")
+  groups <- split(measures, keys)
+  rows <- lapply(groups, function(df) {
+    is_bond <- identical(df$type[1], "Bond")
+    dollars <- if (is_bond) sum(parse_bond_dollars(df$if_approved), na.rm = TRUE) else NA_real_
+    data.frame(
+      cycle_id = df$cycle_id[1],
+      type = df$type[1],
+      proposer = df$proposer[1],
+      n_measures = nrow(df),
+      n_passed = sum(df$outcome == "Passed"),
+      n_failed = sum(df$outcome == "Failed"),
+      n_pending = sum(!nzchar(df$outcome)),
+      bond_dollars = dollars,
+      bond_millions = if (is_bond) dollars / 1e6 else NA_real_,
+      stringsAsFactors = FALSE
+    )
+  })
+  out <- do.call(rbind, rows)
+  out <- out[order(out$cycle_id, out$type, out$proposer), , drop = FALSE]
+  rownames(out) <- NULL
+  out
+}
+
+# Builds a validated relative Markdown link to a generated measure page (ballots/<year>/question-<letter>/index.qmd).
+measure_link <- function(cycle_id, letter, label = NULL, from = "chapters", measures = NULL, ballots = NULL) {
+  m <- if (is.null(measures)) read_measures(cycle_id) else measures[measures$cycle_id == cycle_id, , drop = FALSE]
+  m <- m[m$letter == letter, , drop = FALSE]
+  if (nrow(m) != 1L) stop("Expected exactly one measure for ", cycle_id, " ", letter)
+  m <- m[1, ]
+  b <- if (is.null(ballots)) read_data("ballots") else ballots
+  b <- b[b$cycle_id == cycle_id, , drop = FALSE]
+  if (nrow(b) != 1L) stop("Expected exactly one ballot in data/ballots.csv for ", cycle_id)
+  b <- b[1, ]
+
+  slug <- paste0("question-", tolower(m$letter))
+  href <- if (from %in% c("chapters", "charter")) {
+    sprintf("../ballots/%s/%s/index.qmd", b$year, slug)
+  } else if (identical(from, "ballots")) {
+    sprintf("%s/%s/index.qmd", b$year, slug)
+  } else if (identical(from, "measure")) {
+    sprintf("../../%s/%s/index.qmd", b$year, slug)
+  } else if (from %in% c("root", ".", "")) {
+    sprintf("ballots/%s/%s/index.qmd", b$year, slug)
+  } else {
+    stop("Unsupported `from` context for measure_link(): ", from)
+  }
+  link_label <- if (is.null(label)) sprintf("%s Question %s: %s", b$year, m$letter, m$title) else label
+  sprintf("[%s](%s)", link_label, href)
+}
+
+# Renders a Markdown summary table of selected measures for embedding in Chapters 4 and 5.
+chapter_measures_table <- function(measures, from = "chapters", ballots = NULL) {
+  if (!nrow(measures)) {
+    raw_html_block('<p class="result-pending">No matching ballot measures.</p>')
+    return(invisible(NULL))
+  }
+  b <- if (is.null(ballots)) read_data("ballots") else ballots
+  esc_cell <- function(x) gsub("|", "\\|", x, fixed = TRUE)
+  rows <- vapply(seq_len(nrow(measures)), function(i) {
+    r <- measures[i, ]
+    bi <- b[b$cycle_id == r$cycle_id, , drop = FALSE]
+    if (nrow(bi) != 1L) stop("Expected exactly one ballot in data/ballots.csv for ", r$cycle_id)
+    q_link <- measure_link(
+      r$cycle_id,
+      r$letter,
+      label = sprintf("Question %s: %s", r$letter, r$title),
+      from = from,
+      measures = measures,
+      ballots = b
+    )
+    outcome <- if (nzchar(r$outcome)) r$outcome else "Pending"
+    sprintf("| %s | %s | %s | %s | %s |", esc_cell(bi$year[1]), esc_cell(q_link), esc_cell(r$type), esc_cell(r$proposer), esc_cell(outcome))
+  }, "")
+  cat(
+    "| Election | Question | Type | Proposer | Outcome |\n",
+    "| :--- | :--- | :--- | :--- | :--- |\n",
+    paste(rows, collapse = "\n"),
+    "\n\n",
+    sep = ""
+  )
+  invisible(NULL)
+}
+
+# One full page for one measure, in priority order: result, official question, what it does, arguments, sources.
+# Rendered directly into static Markdown/HTML by scripts/build_measures.R at ballots/<year>/question-<letter>/index.qmd.
 measure_page <- function(cycle_id, letter, measures = NULL, ballots = NULL, sources = NULL, glossary = NULL) {
   m <- if (is.null(measures)) read_measures(cycle_id) else measures[measures$cycle_id == cycle_id, , drop = FALSE]
   m <- m[m$letter == letter, , drop = FALSE]
@@ -311,11 +508,12 @@ measure_page <- function(cycle_id, letter, measures = NULL, ballots = NULL, sour
   s <- if (is.null(sources)) read_data("sources") else sources
   g <- if (is.null(glossary)) read_glossary() else glossary
 
+  # Measure pages live at ballots/<year>/question-<letter>/index.qmd (two levels below ballots/index.qmd).
   cat(sprintf("[\u2190 %s](../../index.qmd#ballot-%s)\n\n", b$title, b$year))
   measure_tags(m)
   measure_result(m)
   measure_question(m)
-  cat("\n## If Approved\n\n")
+  cat(sprintf("\n## %s\n\n", measure_effect_heading(m$outcome)))
   if_approved_html <- sprintf("<p>%s</p>", html_escape(m$if_approved))
   linked <- link_glossary_terms(if_approved_html, glossary = g, seen = character(), is_html = TRUE)
   raw_html_block(linked$text)

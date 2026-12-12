@@ -1,30 +1,44 @@
-# Baltimore Ballot: notes for people and AI assistants
+# Marble Stoops: notes for people and AI assistants
 
-Plain-language guides to Baltimore City ballot questions, built with Quarto and R and published with GitHub Pages. Readers are residents, so clarity and neutrality matter more than cleverness. The site tracks sets of ballot measures (a "ballot"), not elections.
+**Marble Stoops** is a bounded, asset-based community development (ABCD) civic textbook and reference manual for Baltimore City, built with Quarto and R and published with GitHub Pages (`https://andersoneverett.github.io/marble-stoops/`). Readers are Baltimore residents, so clarity, plain language, and neutrality matter more than cleverness.
 
 ## Workflow
 
 - Commit changes directly to `main`. Do not create branches or pull requests for this project.
 - Keep changes focused and verify the data checks, regression checks, and rendered build. State clearly when a check could not be run.
+- Use `Rscript build.R` for a full build and `Rscript build.R preview` for local preview (`build.R` runs `scripts/build_charter.R`, `scripts/build_measures.R`, `scripts/check.R`, and `quarto render`/`preview`).
 
 ## Where things live
 
-- `data/measures.csv` is the only place measure facts are entered: one row per ballot question. Pages are generated from it by `R/publication.R`. Never type measure facts into a `.qmd` page.
-- `data/ballots.csv` has one row per ballot (title like "2026 Ballot", date, and a short narrative paragraph). The narrative is shown on the Ballot Guides page; write it from the data in `measures.csv` and update it if the data changes.
-- `scripts/build_measures.R` writes one page per measure (`ballots/<year>/question-<letter>/`) and `scripts/build_charter.R` writes the charter pages. Both run before `quarto render`, and their output is not committed. Run them before `quarto preview`.
-- `data/sources.csv` holds each source once (title, publisher, URL, dates, notes). Any link used in the arguments must be registered here; `check.R` enforces it, and the measure page lists those sources under Sources.
-- `_ballot_text/` holds the official question wording, copied exactly from the official source, including apparent errors. Do not edit or "fix" it. The measure page preserves every quoted source line, including headings, voting consequences, effective dates, and choices. Explain material source anomalies outside the quotation; never silently correct them.
-- `styles.css` is the only stylesheet. Colors are named once at the top (`--bb-*`); do not type hex colors elsewhere.
-- Run `Rscript scripts/check.R` and `Rscript scripts/test_publication.R` before committing. Errors must be fixed; notes about empty fields are reminders, not failures. Both checks run before rendering. Links are checked weekly by `.github/workflows/links.yml`.
-- Search is site-wide (top menu). Pages are searchable by default.
-- Page addresses are permanent. Never rename or reuse a measure's address; if a page must move, leave a redirect.
+- `chapters/01.qmd`–`chapters/05.qmd` are the five numbered textbook chapters (with shared book-style `page-navigation: true` and in-chapter TOC in `chapters/_metadata.yml`). Keep filenames and URLs (`chapters/01.html`–`05.html`) permanently stable.
+- `data/measures.csv` is the only place ballot measure facts are entered: one row per ballot question, using a fixed 18-column schema (`cycle_id`, `letter`, `type`, `title`, `if_approved`, `proposer`, `arguments_for`, `arguments_against`, `topics`, `keywords`, `text_source`, `origin_source`, `outcome`, `status`, `for_votes`, `against_votes`, `results_checked`, `result_source`). Valid `type` values are `"Bond"` and `"Charter Change"`; valid `proposer` values are `"City Council"` and `"Citizen Petition"`. Never hardcode measure facts into a `.qmd` page.
+- `data/ballots.csv` has one row per ballot cycle (title like `"2026 Ballot"`, date, narrative paragraph, and `published` flag). The narrative is shown on the Ballot Archive page (`ballots/index.qmd`); write it from the data in `measures.csv` and update it if the data changes.
+- `R/publication.R` holds the page builders (`measure_page()`, `ballot_archive()`, `featured_ballot()`, `glossary_directory()`), narrative query/cross-link helpers for Chapters 1–5 (`filter_measures()`, `summarize_measures()`, `measure_link()`, `chapter_measures_table()`), and supplemental dataset loaders (`read_datasets()`, `read_dataset()`).
+- Supplemental datasets follow a reproducible staging pipeline:
+  1. Download raw source files locally into `data/raw/` (gitignored except `data/raw/.gitkeep`; raw files remain local and immutable).
+  2. Write a reproducible prep script `scripts/prep_<slug>.R` that cleans raw inputs into `data/<slug>.csv` or `data/<slug>.rds`.
+  3. Register the processed dataset in `data/datasets.csv` (`dataset_id`, `title`, `chapter`, `file_path`, `source_id`, `unit_of_analysis`, `snapshot_date`, `status`, `notes`) and register its `source_id` in `data/sources.csv`.
+  4. Load datasets in chapters via `read_dataset("<dataset_id>")` rather than hardcoding file paths; `scripts/check.R` validates schema columns, `source_id` registration, and file existence for every `status == "active"` entry.
+- `scripts/build_measures.R` writes static Markdown/HTML measure pages (`ballots/<year>/question-<letter>/index.qmd`) with automatic first-occurrence `glossary.yml` click-popups in prose (`if_approved`, `arguments_for`, `arguments_against`), and `scripts/build_charter.R` writes the Charter pages (`charter/*.qmd`) from `data/charter.xml`. Both run before `quarto render`, and their output is not committed.
+- `glossary.yml` holds the central plain-language civic glossary. `glossary.qmd` renders the searchable A–Z Civic Glossary directory. `_extensions/glossary/glossary.lua` provides local `{{< glossary "term" >}}` shortcode support matching the `glossary:` configuration in `_quarto.yml`.
+- `data/sources.csv` holds each source once (title, publisher, URL, dates, notes). Any link used in `arguments_for` or `arguments_against` must be registered here; `scripts/check.R` enforces it, and each measure page lists those sources under Sources.
+- `_ballot_text/` holds the official question wording, copied verbatim from the official source, including apparent errors. Do not edit or "fix" it, and never inject glossary popups into the official quotation. Explain material source anomalies outside the quotation; never silently correct them.
+- `styles.scss` is the single Quarto theme stylesheet (paired with `cosmo` for light mode and `darkly` for dark mode). All hex colors are defined once in `:root` (`--bb-*`); do not type hex colors elsewhere. `R/theme.R` reads `--bb-*` colors from `styles.scss` for `ggplot2` charts.
+- `DESCRIPTION` declares required R packages (`knitr`, `rmarkdown`, `xml2`, `ggplot2`).
+- Validation and diagnostic scripts:
+  - `Rscript scripts/check.R` — validates `data/*.csv` (including `data/datasets.csv`) and `_ballot_text/`; `--links` (with optional `--strict`) checks external URLs across `chapters/`, `ballots/`, `_ballot_text/`, and root `.qmd` pages (run weekly by `.github/workflows/links.yml`).
+  - `Rscript scripts/test_publication.R` — runs regression checks on official wording preservation, result cards, archival headings, glossary loading, `R/publication.R` query/link helpers, and `read_datasets()`/`read_dataset()`.
+  - `Rscript scripts/check_site.R docs /marble-stoops/` (and `--self-test`) — validates internal HTML links, anchors, and assets in the rendered `docs/` site.
+  - `Rscript scripts/diagnose_charter_citations.R` — reports resolved and unresolved `<cite>` targets in `data/charter.xml`.
+- Search is site-wide (top menu). Pages are searchable by default (`_metadata.yml`).
+- Page addresses are permanent. Never rename or reuse a chapter's or measure's address (`chapters/01.html`–`05.html`, `ballots/<year>/question-<letter>/`); if a page must move, leave a redirect.
 
 ## Writing
 
 - Plain language, short sentences, about an 8th grade reading level.
-- `if_approved` states what would happen and the facts that go with it: amounts, dates, and who decides what. It does not repeat the official wording.
+- `if_approved` states what the measure does (or would do) and the facts that go with it: amounts, dates, and who decides what. It does not repeat the official wording.
 - Neutral. Never endorse, recommend a vote, or use loaded words.
-- An approved measure is an election outcome, not proof that anything was built, funded, or carried out. Do not repeat disclaimers on pages; the About page and footer carry them.
+- An approved measure is an election outcome, not proof that anything was built, funded, or carried out. Do not repeat disclaimers on every page; the About page and Chapter 5 carry that context.
 - Keep the existing wording style and capitalization of titles.
 
 ## Arguments and sources
@@ -37,15 +51,15 @@ Plain-language guides to Baltimore City ballot questions, built with Quarto and 
 ## Results
 
 - Vote counts come from the State Board of Elections results page named in `sources.csv`. When refreshing, update every affected row and the source's refresh time in `sources.csv`.
-- `status` is Unofficial until certified results are published. The Ballot Guides page shows each ballot's status line from these values.
+- `status` is `Unofficial` until certified results are published. The Ballot Archive page shows each ballot's status line from these values.
 - Each result card displays `results_checked` as the source-review date, not a certification date. A zero-total snapshot displays no outcome or vote percentages.
 - The side with more votes is gold; the other side is purple. Passed is gold; Failed is purple.
 
 ## Keywords
 
-- `keywords` are 2 to 8 everyday words or phrases a resident might search for, separated by semicolons (for example "baby bonus"). They differ from `topics`, which is a fixed list. They appear at the bottom of the measure page as "Also known as".
+- `keywords` are 2 to 8 everyday words or phrases a resident might search for, separated by semicolons (for example `"baby bonus"`). They differ from `topics`, which is a fixed list. They appear at the bottom of the measure page as "Also known as".
 
 ## Changing the code
 
-- A new `measures.csv` column needs three edits: `measure_columns` in `R/publication.R`, the page display (`measure_page` in `R/publication.R`), and a rule in `scripts/check.R`.
+- Do not add columns to `data/measures.csv` unless strictly necessary; any new column requires three edits: `measure_columns` in `R/publication.R`, the page display (`measure_page` in `R/publication.R`), and a rule in `scripts/check.R`.
 - Keep it simple. Do not add files, columns, or options that nothing uses.

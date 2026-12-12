@@ -9,5 +9,7 @@
 /docs/
 /charter/
 /ballots/*/question-*/
+data/raw/*
+!data/raw/.gitkeep
 
 **/*.quarto_ipynb

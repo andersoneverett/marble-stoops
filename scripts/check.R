@@ -65,10 +65,28 @@ for (i in seq_len(nrow(m))) {
   }
 }
 
+d <- if (file.exists("data/datasets.csv")) read_datasets() else data.frame(source_id = character(), stringsAsFactors = FALSE)
+if (file.exists("data/datasets.csv")) {
+  absent <- setdiff(dataset_columns, names(d))
+  if (length(absent)) stop("data/datasets.csv is missing columns: ", paste(absent, collapse = ", "))
+  if (nrow(d) > 0L) {
+    if (anyDuplicated(d$dataset_id)) err("datasets.csv: duplicate dataset_id")
+    for (i in seq_len(nrow(d))) {
+      r <- d[i, ]; id <- if (blank(r$dataset_id)) paste("row", i) else r$dataset_id
+      for (f in dataset_required) if (blank(r[[f]])) err("datasets.csv %s: missing %s", id, f)
+      if (!blank(r$status) && !r$status %in% dataset_statuses) err("datasets.csv %s: status must be one of %s", id, paste(dataset_statuses, collapse = ", "))
+      if (!blank(r$snapshot_date) && bad_date(r$snapshot_date)) err("datasets.csv %s: snapshot_date must be YYYY-MM-DD", id)
+      if (!blank(r$source_id) && !r$source_id %in% s$source_id) err("datasets.csv %s: source_id '%s' is not in sources.csv", id, r$source_id)
+      if (!blank(r$file_path) && !tolower(tools::file_ext(r$file_path)) %in% c("csv", "rds")) err("datasets.csv %s: file_path must end in .csv or .rds", id)
+      if (identical(r$status, "active") && !blank(r$file_path) && !file.exists(r$file_path)) err("datasets.csv %s: active dataset file not found at %s", id, r$file_path)
+    }
+  }
+}
+
 for (f in measure_recommended) if (any(blank(m[[f]]))) note("%s is empty for %d of %d measures", f, sum(blank(m[[f]])), nrow(m))
 cited <- unlist(lapply(c(m$arguments_for, m$arguments_against), markdown_urls))
-unused <- setdiff(s$source_id, c(m$text_source, m$origin_source, m$result_source, s$source_id[s$url %in% cited]))
-if (length(unused)) note("sources.csv has sources no measure uses: %s", paste(unused, collapse = ", "))
+unused <- setdiff(s$source_id, c(m$text_source, m$origin_source, m$result_source, d$source_id, s$source_id[s$url %in% cited]))
+if (length(unused)) note("sources.csv has sources no measure or dataset uses: %s", paste(unused, collapse = ", "))
 
 if ("--links" %in% args) {
   files <- c(list.files(c("_ballot_text", "ballots", "chapters"), pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE), "index.qmd", "about.qmd", "privacy.qmd", "glossary.qmd")
