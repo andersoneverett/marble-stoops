@@ -38,21 +38,21 @@ stopifnot(grepl("No votes reported", zero_result, fixed = TRUE), !grepl("NaN|vot
 
 # Archival measure_page() headings & back-link checks
 stopifnot(
-  identical(measure_effect_heading("Passed"), "What It Does"),
-  identical(measure_effect_heading("Failed"), "What It Would Have Done"),
-  identical(measure_effect_heading(""), "What It Would Do")
+  identical(measure_effect_heading("Passed"), "What it does"),
+  identical(measure_effect_heading("Failed"), "What it would have done"),
+  identical(measure_effect_heading(""), "What it would do")
 )
 page_2026_f <- paste(capture.output(measure_page("2026-general", "F")), collapse = "\n")
 stopifnot(
   grepl("(../../index.qmd#ballot-2026)", page_2026_f, fixed = TRUE),
-  grepl("## What It Does", page_2026_f, fixed = TRUE),
+  grepl("## What it does", page_2026_f, fixed = TRUE),
   !grepl("## If Approved", page_2026_f, fixed = TRUE),
   grepl('class="glossary"', page_2026_f, fixed = TRUE)
 )
 page_2024_h <- paste(capture.output(measure_page("2024-general", "H")), collapse = "\n")
 stopifnot(
   grepl("(../../index.qmd#ballot-2024)", page_2024_h, fixed = TRUE),
-  grepl("## What It Would Have Done", page_2024_h, fixed = TRUE)
+  grepl("## What it would have done", page_2024_h, fixed = TRUE)
 )
 
 # Narrative query helper checks: filter_measures()
@@ -150,4 +150,21 @@ local({
   stopifnot(isTRUE(bad_ds_id), isTRUE(bad_ds_file))
 })
 
-message("Publication regression checks passed for ", nrow(m), " measures, ", nrow(gl), " glossary terms, and dataset loaders.")
+# Homepage chapters & stats strip checks: read_chapters(), read_stats(), render_stats_strip(), render_chapter_list()
+chs <- read_chapters()
+sts <- read_stats()
+stopifnot(nrow(chs) == 5L, nrow(sts) == 4L, all(chs$status == "In draft"))
+stats_html <- paste(capture.output(render_stats_strip(sts)), collapse = "\n")
+chapters_html <- paste(capture.output(render_chapter_list(chs)), collapse = "\n")
+stopifnot(
+  grepl('class="stats-strip"', stats_html, fixed = TRUE),
+  grepl('class="stat-card"', stats_html, fixed = TRUE),
+  !grepl('style=', stats_html, fixed = TRUE),
+  grepl('class="chapter-list"', chapters_html, fixed = TRUE),
+  grepl('class="big-no"', chapters_html, fixed = TRUE),
+  grepl('class="pill draft">In draft</span>', chapters_html, fixed = TRUE),
+  grepl('href="chapters/01.html"', chapters_html, fixed = TRUE),
+  !grepl('style=', chapters_html, fixed = TRUE)
+)
+
+message("Publication regression checks passed for ", nrow(m), " measures, ", nrow(gl), " glossary terms, ", nrow(chs), " chapters, and dataset loaders.")

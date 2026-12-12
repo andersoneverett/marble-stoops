@@ -1,13 +1,20 @@
 ---
-title: "Chapter 5"
-description: "Reading election results and tracking follow-through: certified 2026 Baltimore City ballot totals and what happens after voters decide."
+title: "Chapter 5: From the Stoop Up"
+subtitle: "Results & Stewardship"
+description: "Certified 2024 and 2026 ballot outcomes, what happens after voters decide, and neighborhood-led asset stewardship."
 ---
 
-## Overview
+::: {.chapter-status-bar}
+[Results &amp; Stewardship]{.chapter-era} [In draft]{.pill .draft}
+:::
 
-An election result tells us what voters authorized or rejected. It does not, by itself, show that a project is built, bonds have been issued, an ordinance has been passed, or money has been spent. This chapter examines how to read official election returns carefully and trace what happens after votes are counted.
+## Scope
 
-## 2026 Certified Results: All Nine City Questions Passed
+An election result records what voters authorized or rejected; it does not establish that a project has been built, bonds issued, an ordinance enacted, or money spent. Anchored by certified 2024 and 2026 Baltimore City ballot outcomes, the closing chapter examines how ballot mandates move from election day into municipal administration and neighborhood-led stewardship.
+
+*Chapter narrative in draft; certified 2026 ballot returns below.*
+
+## 2026 certified results: all nine City questions passed
 
 *Official final returns from the Maryland State Board of Elections (page last refreshed December 9, 2026; checked December 11, 2026).*
 
@@ -42,14 +49,14 @@ These shares count For and Against votes only, and the returns represent final o
 
 The numbers come from the [Maryland State Board of Elections official 2026 results for Baltimore City](https://elections.maryland.gov/elections/2026/general_results/gen_qresults_2026_by_county_3_P.html), last refreshed December 9, 2026 and checked December 11, 2026.
 
-## Key Civic Concepts
+## Institutional follow-through
 
 - Why {{< glossary "unofficial returns" >}} differ from certified final results (which add remaining mail-in and provisional ballots), and why voter approval authorizes—rather than completes—a project or reform.
 - How implementation shifts from the ballot box to a follow-up {{< glossary "ordinance" >}}, an {{< glossary "executive order" >}}, or a ruling from the {{< glossary "Supreme Court of Maryland" >}} when legal challenges arise.
-- Questions residents can track after any vote: who holds the next decision, which deadlines apply (such as 2026, 2028, and 2029 effective dates), and what public records show follow-through.
+- What public records track after a vote: responsible city offices, statutory deadlines (such as 2026, 2028, and 2029 effective dates), and opportunities for neighborhood oversight.
 
-## Primary Charter & Ballot Connections
+## Primary sources
 
-- Read each question's official wording, what it does, and the arguments on both sides in the [Ballot Archive](../ballots/index.qmd).
-- Trace the underlying Charter provisions affected by the 2024 and 2026 votes in the [Baltimore City Charter](../charter/index.qmd).
-- Look up election and implementation terms in the [Civic Glossary](../glossary.qmd).
+- [Ballot archive](../ballots/index.qmd) — verbatim wording, what each measure does, arguments on both sides, and certified vote counts.
+- [Baltimore City Charter](../charter/index.qmd) — the Charter articles modified by the 2024 and 2026 votes.
+- [Civic glossary](../glossary.qmd) — election and implementation definitions.

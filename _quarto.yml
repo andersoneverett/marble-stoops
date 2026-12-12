@@ -4,6 +4,7 @@ project:
   execute-dir: project
   resources:
     - robots.txt
+    - images/hero-stoops.png
   pre-render:
     - Rscript scripts/check.R
     - Rscript scripts/test_publication.R
@@ -23,11 +24,9 @@ glossary:
 website:
   title: "Marble Stoops"
   site-url: "https://andersoneverett.github.io/marble-stoops"
-  description: "An asset-based civic textbook and reference manual for Baltimore City—chapters, ballot archive, City Charter, and civic glossary."
+  description: "Baltimore urban history and political science—five chapters paired with certified ballot archives, the City Charter, and a civic glossary."
   open-graph: true
   navbar:
-    background: "#20272B"
-    foreground: "#FFFFFF"
     title: "Marble Stoops"
     search: true
     left:
@@ -36,7 +35,7 @@ website:
       - href: chapters/01.qmd
         text: Chapters
       - href: ballots/index.qmd
-        text: Ballot Archive
+        text: Ballot archive
       - href: charter/index.qmd
         text: City Charter
       - href: glossary.qmd
@@ -51,21 +50,21 @@ website:
       title: "Chapters"
       style: docked
       contents:
-        - text: "Chapter 1"
+        - text: "Chapter 1: Incorporation, Rowhouses & Redlining"
           href: chapters/01.qmd
-        - text: "Chapter 2"
+        - text: "Chapter 2: Clearance & Concrete"
           href: chapters/02.qmd
-        - text: "Chapter 3"
+        - text: "Chapter 3: The Two Baltimores"
           href: chapters/03.qmd
-        - text: "Chapter 4"
+        - text: "Chapter 4: The Rules of the Canvas"
           href: chapters/04.qmd
-        - text: "Chapter 5"
+        - text: "Chapter 5: From the Stoop Up"
           href: chapters/05.qmd
     - id: charter
       title: "Baltimore City Charter"
       style: docked
       contents:
-        - text: "Charter Home"
+        - text: "Charter home"
           href: charter/index.qmd
         - charter/article-01.qmd
         - charter/article-02.qmd
@@ -79,9 +78,23 @@ website:
         - charter/article-10.qmd
         - charter/article-11.qmd
   page-footer:
-    left: '© `<span id="bb-year">2026</span>`{=html} Marble Stoops'
+    left: |
+      <div class="ms-footer-col">
+      <strong class="ms-footer-brand">Marble Stoops</strong>
+      <span class="ms-footer-meta">Everett Anderson · <span id="bb-year">2026</span> · Built with Quarto and R.</span>
+      </div>
     right:
-      - text: Privacy Policy
+      - text: Chapters
+        href: chapters/01.qmd
+      - text: Ballot archive
+        href: ballots/index.qmd
+      - text: City Charter
+        href: charter/index.qmd
+      - text: Glossary
+        href: glossary.qmd
+      - text: About
+        href: about.qmd
+      - text: Privacy policy
         href: privacy.qmd
 format:
   html:
@@ -91,6 +104,11 @@ format:
     toc: false
     lang: en
     link-external-newwindow: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
     include-after-body:
       - text: |
           <script>

@@ -100,7 +100,7 @@ blocks <- function(el) {
 
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 unlink(list.files(out_dir, "[.]qmd$", full.names = TRUE))
-meta <- 'toc: true\ntoc-title: "In This Article"\ntoc-depth: 3\npage-navigation: true\n'
+meta <- 'toc: true\ntoc-title: "In this article"\ntoc-depth: 3\npage-navigation: true\n'
 counts <- integer(length(articles))
 
 for (i in seq_along(articles)) {

@@ -1,12 +1,12 @@
 ---
-title: "Ballot Archive"
+title: "Ballot archive"
 subtitle: "The questions, the choices, and the recorded results."
-description: "Browse Baltimore City ballot questions from the 2024 and 2026 elections, with official wording, plain-language summaries, arguments, and results."
+description: "Baltimore City ballot questions from the 2024 and 2026 elections, with official wording, plain-language summaries, arguments, and certified results."
 page-layout: article
 body-classes: top-level
 ---
 
-Explore Baltimore City ballot questions, one ballot at a time. Each question has its own page with the official question, what it would do if approved, the arguments on both sides, and sources.
+Explore Baltimore City ballot questions, one election at a time. Each question page pairs the official ballot wording with what the measure does, sourced arguments on both sides, and certified vote totals.
 
 ```{r}
 #| label: ballot-archive

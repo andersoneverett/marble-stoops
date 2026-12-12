@@ -1,49 +1,107 @@
 ---
 title: "Marble Stoops"
-subtitle: "An asset-based civic textbook and reference manual for Baltimore City."
-description: "Marble Stoops is a bounded civic textbook and reference manual for Baltimore City—bringing together neighborhood assets, the City Charter, plain-language ballot archives, and a civic glossary."
-page-layout: article
-body-classes: top-level
+pagetitle: "Marble Stoops — Baltimore urban history and political science"
+description: "Marble Stoops is a work of Baltimore urban history and political science grounded in asset-based community development, paired with certified ballot archives, the City Charter, and a civic glossary."
+page-layout: full
+title-block-style: none
+body-classes: ms-home
 ---
 
-In the nineteenth century, Baltimore builders quarried bright white marble from Baltimore County and set three or four steps in front of thousands of rowhouses. Those marble stoops were built to welcome residents, signal neighborhood pride, and turn the edge between home and street into a shared public porch. For generations, neighbors have kept them swept and scrubbed—and sat on them to watch the block, trade news, and take care of one another.
+```{=html}
+<section class="ms-hero" aria-labelledby="ms-hero-title">
+  <div class="ms-hero-grid">
+    <div class="ms-hero-copy">
+      <p class="ms-eyebrow">Baltimore, Maryland</p>
+      <h1 id="ms-hero-title" class="ms-title">Marble <em>Stoops</em></h1>
+      <p class="ms-dek">Five chapters of Baltimore urban history and political science, paired with certified ballot records and the City Charter.</p>
+      <p class="ms-thesis">Nineteenth-century builders set white marble steps in front of Baltimore rowhouses—turning the threshold between home and street into a shared civic institution. Grounded in asset-based community development, Marble Stoops starts from what neighborhoods already hold: physical fabric, public land, the City Charter, and the ballot record.</p>
+      <div class="ms-actions">
+        <a class="ms-btn ms-btn-primary" href="#chapters">Read the chapters</a>
+        <a class="ms-btn ms-btn-secondary" href="ballots/index.html">Ballot archive</a>
+      </div>
+    </div>
+    <figure class="ms-figure">
+      <img src="images/hero-stoops.png" alt="Classic Baltimore red-brick rowhouses with scrubbed white marble stoops and wrought-iron railings in warm late-afternoon light">
+      <figcaption class="ms-caption">The stoop</figcaption>
+    </figure>
+  </div>
+</section>
 
-**Marble Stoops** starts from that same front-step view. Using the lens of **asset-based community development (ABCD)**, this field manual begins with what Baltimore neighborhoods already hold: physical infrastructure, public parks and libraries, anchor institutions, civic associations, and a governing charter that belongs to residents. Before asking what is missing, we map what is already here, how decisions are made, and where residents can step in.
-
-## Chapter Map {#chapter-map}
-
-::: {.chapter-map}
-- **[Chapter 1](chapters/01.qmd)** — Neighborhood assets, shared public space, and reading Baltimore from the stoop outward.
-- **[Chapter 2](chapters/02.qmd)** — How Baltimore City government divides power among the Mayor, City Council, Comptroller, Board of Estimates, and voters.
-- **[Chapter 3](chapters/03.qmd)** — Following the money: budgets, property taxes, general obligation bonds, and dedicated funds.
-- **[Chapter 4](chapters/04.qmd)** — Public works, city contracting, utilities, franchises, and neighborhood physical assets.
-- **[Chapter 5](chapters/05.qmd)** — Reading election results carefully and tracking what happens after voters decide, including the 2026 Baltimore City ballot snapshot.
-:::
-
-## Reference Appendices {#reference-appendices}
-
-::: {.chapter-map .appendix-map}
-- **[Ballot Archive](ballots/index.qmd)** — Plain-language guides, official wording, arguments on both sides, and sourced results for 2024 and 2026 Baltimore City ballot questions.
-- **[City Charter](charter/index.qmd)** — A readable, searchable edition of all eleven articles of the Baltimore City Charter.
-- **[Civic Glossary](glossary.qmd)** — Plain-language A–Z definitions for Baltimore governance, budget, contracting, and election terms.
-:::
-
-## Current Ballot Snapshot {#start-with-what-was-on-our-ballot}
-
-```{r}
-#| label: featured-ballot
-#| results: asis
-source("R/publication.R")
-featured_ballot()
+<section class="ms-stats-section" aria-label="Project scope">
 ```
 
-[Browse the full Ballot Archive](ballots/index.qmd), including the 2024 and 2026 Baltimore City questions. Each question page keeps plain-language explanations, ballot origins, official wording, and results together.
+```{r}
+#| label: home-stats
+#| results: asis
+source("R/publication.R")
+render_stats_strip()
+```
 
-## Why Follow-Through Matters {#a-result-isnt-the-whole-story}
+```{=html}
+</section>
 
-A ballot result tells us what voters authorized or rejected. It does not, by itself, show that a project is built, bonds have been issued, an ordinance has been passed, or money has been spent. As you read the chapters and appendices, keep four practical questions in view:
+<section id="chapters" class="ms-section" aria-labelledby="chapters-heading">
+  <div class="ms-section-head">
+    <p class="ms-eyebrow">History &amp; institutions</p>
+    <h2 id="chapters-heading">The first five chapters</h2>
+    <p class="ms-section-lead">From Baltimore's 1797 incorporation and rowhouse blocks to the City Charter, municipal borrowing, and certified election returns.</p>
+  </div>
+```
 
-- Who is responsible for the next decision?
-- What deadlines, ordinances, budgets, or other steps does the measure call for?
-- What public records would show what actually happened?
-- Where is there an opportunity for residents and neighborhood groups to ask questions or take part?
+```{r}
+#| label: home-chapters
+#| results: asis
+render_chapter_list()
+```
+
+```{=html}
+</section>
+
+<section id="reference" class="ms-section" aria-labelledby="reference-heading">
+  <div class="ms-section-head">
+    <p class="ms-eyebrow">Primary records</p>
+    <h2 id="reference-heading">The reference, so far</h2>
+    <p class="ms-section-lead">Plain-language records kept alongside the narrative chapters, linked directly to public filings.</p>
+  </div>
+  <div class="ref-list">
+    <a class="ref-row" href="ballots/index.html">
+      <div class="ref-body">
+        <span class="ref-title">The Ballot Archive</span>
+        <span class="ref-desc">Official wording, plain-language summaries, sourced arguments, and certified vote counts for 2024 and 2026 Baltimore City questions.</span>
+      </div>
+      <span class="ref-count">17 questions</span>
+    </a>
+    <a class="ref-row" href="charter/index.html">
+      <div class="ref-body">
+        <span class="ref-title">The City Charter, Readable</span>
+        <span class="ref-desc">All eleven articles of the Baltimore City Charter compiled from the City Law Library release, searchable across sections.</span>
+      </div>
+      <span class="ref-count">11 articles</span>
+    </a>
+    <a class="ref-row" href="glossary.html">
+      <div class="ref-body">
+        <span class="ref-title">The Civic Glossary</span>
+        <span class="ref-desc">Plain-language definitions of municipal finance, housing, contracting, and Charter terms used across the project.</span>
+      </div>
+      <span class="ref-count">48 terms</span>
+    </a>
+  </div>
+</section>
+
+<section class="ms-section" aria-labelledby="after-heading">
+  <div class="after-note">
+    <p class="ms-eyebrow">What happens after</p>
+    <h2 id="after-heading">Tracking authorization to follow-through</h2>
+    <p>An election result records what voters authorized or rejected; it does not establish that bonds were issued, ordinances enacted, or projects built. Tracking what happens after municipal decisions is the longer promise of Marble Stoops. The work right now is finishing the five-chapter historical and institutional record up to the present.</p>
+  </div>
+</section>
+
+<section id="about" class="ms-section" aria-labelledby="about-heading">
+  <div class="home-about">
+    <p class="ms-eyebrow">About the project</p>
+    <h2 id="about-heading">Independent civic work in Baltimore</h2>
+    <p>Marble Stoops is written and maintained by Everett Anderson, a Baltimore student and aspiring writer, as an independent, sourced, plain-language work of Baltimore urban history and political science. It is unaffiliated with city government, political campaigns, or private developers.</p>
+    <p class="home-about-note">Records are maintained directly from public filings and verified reporting. If a substantive mistake is corrected, the affected page notes what changed and when. <a href="about.html">Read scope and editorial standards</a>.</p>
+  </div>
+</section>
+```

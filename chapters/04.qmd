@@ -1,22 +1,27 @@
 ---
-title: "Chapter 4"
-description: "Public works, city contracting, franchises, and neighborhood physical assets—how Baltimore builds and maintains what we share."
+title: "Chapter 4: The Rules of the Canvas"
+subtitle: "City Charter & Ballots"
+description: "How the Baltimore City Charter divides power, how municipal borrowing works, and how measures reach the ballot."
 ---
 
-## Overview
+::: {.chapter-status-bar}
+[City Charter &amp; Ballots]{.chapter-era} [In draft]{.pill .draft}
+:::
 
-Beneath and along every Baltimore street sits shared physical infrastructure—water mains, storm drains, underground conduit, libraries, parks, and city buildings. This chapter examines how Baltimore awards public contracts, manages utilities and franchises, and addresses vacant or blighted properties.
+## Scope
 
-*Chapter narrative in development.*
+Beneath and along every Baltimore street sit shared physical systems—water mains, storm drains, underground conduit, libraries, parks, and city buildings—governed by rules written into the {{< glossary "city charter" >}}. How Baltimore awards public contracts, grants utility franchises, borrows against future revenue, and places questions on the ballot determines who controls public infrastructure and land.
 
-## Key Civic Concepts
+*Chapter prose in draft.*
+
+## Institutions and concepts
 
 - Public contracting rules: the {{< glossary "lowest bidder" >}} standard, contractor {{< glossary "bid and performance bonds" >}}, {{< glossary "change orders" >}}, {{< glossary "emergency contracts" >}}, and {{< glossary "collective bargaining agreements" >}}.
-- City property and utilities: how a {{< glossary "franchise" >}} differs from {{< glossary "minor privileges" >}}, how the {{< glossary "conduit system" >}} and {{< glossary "stormwater system" >}} are protected, and why outdated rules for {{< glossary "street railways and trackless trolleys" >}} remained in the Charter.
-- Reorganizing utility departments and {{< glossary "bureaus" >}}, proposals to {{< glossary "regionalize" >}} water and sewer governance, and tools to address {{< glossary "blighted property" >}}.
+- City property and utilities: how a {{< glossary "franchise" >}} differs from {{< glossary "minor privileges" >}}, how the {{< glossary "conduit system" >}} and {{< glossary "stormwater system" >}} are protected, and why outdated provisions for {{< glossary "street railways and trackless trolleys" >}} remained in the Charter.
+- Reorganizing utility departments and {{< glossary "bureaus" >}}, proposals to {{< glossary "regionalize" >}} water and sewer governance, and legal tools to address {{< glossary "blighted property" >}}.
 
-## Primary Charter & Ballot Connections
+## Primary sources
 
-- Read Articles VII and VIII of the [Baltimore City Charter](../charter/index.qmd) covering executive departments, franchises, and public property.
-- Review the 2026 contracting, franchise, and Department of Water and Wastewater charter amendments in the [Ballot Archive](../ballots/index.qmd).
-- Look up contracting and infrastructure definitions in the [Civic Glossary](../glossary.qmd).
+- [Baltimore City Charter](../charter/index.qmd) — Articles VII and VIII covering executive departments, franchises, and public property.
+- [Ballot archive](../ballots/index.qmd) — 2026 contracting, franchise, and Department of Water and Wastewater charter amendments.
+- [Civic glossary](../glossary.qmd) — contracting and infrastructure definitions.

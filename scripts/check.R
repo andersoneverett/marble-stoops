@@ -83,6 +83,31 @@ if (file.exists("data/datasets.csv")) {
   }
 }
 
+ch <- read_chapters()
+absent <- setdiff(chapter_columns, names(ch))
+if (length(absent)) stop("data/chapters.csv is missing columns: ", paste(absent, collapse = ", "))
+if (!nrow(ch)) stop("data/chapters.csv has no rows.")
+if (anyDuplicated(ch$number)) err("chapters.csv: duplicate number")
+if (anyDuplicated(ch$slug)) err("chapters.csv: duplicate slug")
+for (i in seq_len(nrow(ch))) {
+  r <- ch[i, ]; id <- if (blank(r$slug)) paste("row", i) else r$slug
+  for (f in chapter_columns) if (blank(r[[f]])) err("chapters.csv %s: missing %s", id, f)
+  if (!blank(r$number) && !grepl("^[0-9]+$", r$number)) err("chapters.csv %s: number must be a whole number", id)
+  if (!blank(r$status) && !r$status %in% chapter_statuses) err("chapters.csv %s: status must be one of %s", id, paste(chapter_statuses, collapse = " or "))
+  if (!blank(r$path) && !file.exists(r$path)) err("chapters.csv %s: file not found at %s", id, r$path)
+}
+
+st <- read_stats()
+absent <- setdiff(stat_columns, names(st))
+if (length(absent)) stop("data/stats.csv is missing columns: ", paste(absent, collapse = ", "))
+if (!nrow(st)) stop("data/stats.csv has no rows.")
+if (anyDuplicated(st$order)) err("stats.csv: duplicate order")
+for (i in seq_len(nrow(st))) {
+  r <- st[i, ]; id <- if (blank(r$order)) paste("row", i) else r$order
+  for (f in stat_columns) if (blank(r[[f]])) err("stats.csv %s: missing %s", id, f)
+  if (!blank(r$order) && !grepl("^[0-9]+$", r$order)) err("stats.csv %s: order must be a whole number", id)
+}
+
 for (f in measure_recommended) if (any(blank(m[[f]]))) note("%s is empty for %d of %d measures", f, sum(blank(m[[f]])), nrow(m))
 cited <- unlist(lapply(c(m$arguments_for, m$arguments_against), markdown_urls))
 unused <- setdiff(s$source_id, c(m$text_source, m$origin_source, m$result_source, d$source_id, s$source_id[s$url %in% cited]))

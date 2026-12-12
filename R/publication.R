@@ -41,6 +41,9 @@ measure_topics <- c("Housing", "Schools", "Neighborhood Development", "Infrastru
 dataset_columns <- c("dataset_id", "title", "chapter", "file_path", "source_id", "unit_of_analysis", "snapshot_date", "status", "notes")
 dataset_required <- c("dataset_id", "title", "chapter", "file_path", "source_id", "unit_of_analysis", "snapshot_date", "status")
 dataset_statuses <- c("active", "planned", "archived")
+chapter_columns <- c("number", "slug", "title", "era", "status", "summary", "path")
+chapter_statuses <- c("In draft", "Published")
+stat_columns <- c("order", "value", "label")
 
 read_measures <- function(cycle_id = NULL) {
   m <- read_data("measures")
@@ -52,6 +55,83 @@ read_measures <- function(cycle_id = NULL) {
 published_ballots <- function() {
   b <- read_data("ballots"); b <- b[b$published == "true", , drop = FALSE]
   b[order(b$election_date, decreasing = TRUE), , drop = FALSE]
+}
+
+read_chapters <- function(path = file.path("data", "chapters.csv")) {
+  if (!file.exists(path)) stop("Chapters file not found: ", path)
+  ch <- read.csv(
+    path,
+    stringsAsFactors = FALSE,
+    colClasses = "character",
+    na.strings = NULL,
+    check.names = FALSE,
+    fileEncoding = "UTF-8"
+  )
+  if (nrow(ch)) {
+    ch <- ch[order(suppressWarnings(as.integer(ch$number))), , drop = FALSE]
+    rownames(ch) <- NULL
+  }
+  ch
+}
+
+read_stats <- function(path = file.path("data", "stats.csv")) {
+  if (!file.exists(path)) stop("Stats file not found: ", path)
+  st <- read.csv(
+    path,
+    stringsAsFactors = FALSE,
+    colClasses = "character",
+    na.strings = NULL,
+    check.names = FALSE,
+    fileEncoding = "UTF-8"
+  )
+  if (nrow(st)) {
+    st <- st[order(suppressWarnings(as.integer(st$order))), , drop = FALSE]
+    rownames(st) <- NULL
+  }
+  st
+}
+
+render_stats_strip <- function(stats = read_stats()) {
+  if (!nrow(stats)) return(invisible(NULL))
+  cards <- vapply(seq_len(nrow(stats)), function(i) {
+    r <- stats[i, ]
+    sprintf(
+      '<div class="stat-card" role="listitem"><span class="stat-value">%s</span><span class="stat-label">%s</span></div>',
+      html_escape(r$value), html_escape(r$label)
+    )
+  }, "")
+  raw_html_block(paste0('<div class="stats-strip" role="list">\n', paste(cards, collapse = "\n"), "\n</div>"))
+}
+
+render_chapter_list <- function(chapters = read_chapters()) {
+  if (!nrow(chapters)) return(invisible(NULL))
+  rows <- vapply(seq_len(nrow(chapters)), function(i) {
+    r <- chapters[i, ]
+    href <- sub("\\.qmd$", ".html", r$path)
+    pill_class <- if (identical(r$status, "Published")) "pill published" else "pill draft"
+    sprintf(
+      paste0(
+        '<li class="chapter-row">',
+        '<a class="chapter-link" href="%s">',
+        '<span class="big-no" aria-hidden="true">%s</span>',
+        '<div class="chapter-body">',
+        '<div class="chapter-meta-row"><span class="chapter-era">%s</span><span class="%s">%s</span></div>',
+        '<h3 class="chapter-title">%s</h3>',
+        '<p class="chapter-summary">%s</p>',
+        '</div>',
+        '</a>',
+        '</li>'
+      ),
+      html_escape(href),
+      html_escape(r$slug),
+      html_escape(r$era),
+      pill_class,
+      html_escape(r$status),
+      html_escape(r$title),
+      html_escape(r$summary)
+    )
+  }, "")
+  raw_html_block(paste0('<ol class="chapter-list">\n', paste(rows, collapse = "\n"), "\n</ol>"))
 }
 
 # Supplemental dataset registry (data/datasets.csv) and loader for processed .csv / .rds datasets.
@@ -244,10 +324,10 @@ measure_tags <- function(m) {
   topics <- trimws(strsplit(m$topics, ";", fixed = TRUE)[[1]])
   topic_items <- paste(vapply(topics, function(topic) sprintf("<li>%s</li>", html_escape(topic)), ""), collapse = "")
   html <- paste0(
-    '<div class="measure-meta" role="group" aria-label="Measure Type, Origin, And Topics">',
-    sprintf('<span class="measure-kind %s"><span class="visually-hidden">Measure Type: </span>%s</span>', type_class, html_escape(m$type)),
+    '<div class="measure-meta" role="group" aria-label="Measure type, origin, and topics">',
+    sprintf('<span class="measure-kind %s"><span class="visually-hidden">Measure type: </span>%s</span>', type_class, html_escape(m$type)),
     '<ul class="measure-topics" aria-label="Topics">', topic_items, "</ul>",
-    sprintf('<p class="measure-origin">Placed On The Ballot By: %s</p>', html_escape(m$proposer)),
+    sprintf('<p class="measure-origin">Placed on the ballot by: %s</p>', html_escape(m$proposer)),
     "</div>"
   )
   raw_html_block(html)
@@ -270,7 +350,7 @@ measure_result <- function(m) {
   zero_total <- has_counts && is.finite(f + a) && f + a == 0
   outcome <- if (zero_total) "No votes reported" else m$outcome
   parts <- sprintf(
-    '<div class="result-card" data-outcome="%s"><p class="result-label"><strong class="result-outcome">%s</strong><span class="result-status">%s Results</span></p>',
+    '<div class="result-card" data-outcome="%s"><p class="result-label"><strong class="result-outcome">%s</strong><span class="result-status">%s results</span></p>',
     html_escape(outcome), html_escape(outcome), html_escape(m$status)
   )
   if (nzchar(m$results_checked)) {
@@ -293,7 +373,7 @@ measure_result <- function(m) {
 
 measure_question <- function(m) {
   o <- official_narrative(m$text_path)
-  cat("\n## The Question\n\n")
+  cat("\n## The question\n\n")
   if (identical(m$cycle_id, "2026-general") && identical(m$letter, "G")) {
     cat("::: {.source-note}\nSource note: The official source repeats the preceding question's heading, LEGISLATION, BUDGET, AND BOARD OF ESTIMATES. That heading is preserved below; Question G concerns franchises and minor privileges.\n:::\n\n")
   }
@@ -316,7 +396,7 @@ measure_arguments <- function(m, glossary = NULL, seen = character()) {
     seen <- res_against$seen
   }
   col <- function(label, text) if (nzchar(text)) sprintf("::: {.arg}\n**%s**\n\n%s\n\n:::\n\n", label, text) else ""
-  cat("\n## Arguments\n\n:::: {.decision-grid}\n\n", col("Argument For", arg_for), col("Argument Against", arg_against), "::::\n\n", sep = "")
+  cat("\n## Arguments\n\n:::: {.decision-grid}\n\n", col("Argument for", arg_for), col("Argument against", arg_against), "::::\n\n", sep = "")
   invisible(seen)
 }
 
@@ -339,9 +419,9 @@ measure_sources <- function(m, s = read_data("sources")) {
 }
 
 measure_effect_heading <- function(outcome) {
-  if (!nzchar(outcome)) return("What It Would Do")
-  if (identical(outcome, "Failed")) return("What It Would Have Done")
-  "What It Does"
+  if (!nzchar(outcome)) return("What it would do")
+  if (identical(outcome, "Failed")) return("What it would have done")
+  "What it does"
 }
 
 parse_bond_dollars <- function(text) {
@@ -359,7 +439,7 @@ parse_bond_dollars <- function(text) {
   out
 }
 
-# Filters measures cleanly for textbook chapters using the existing 18-column measures.csv schema.
+# Filters measures cleanly for chapter tables and charts using the existing 18-column measures.csv schema.
 filter_measures <- function(cycle_id = NULL, type = NULL, proposer = NULL, topic = NULL, outcome = NULL, measures = NULL) {
   m <- if (is.null(measures)) read_measures() else measures
   if (!is.null(cycle_id)) {
@@ -553,11 +633,11 @@ featured_ballot <- function() {
   x <- b[1, ]; count <- sum(read_data("measures")$cycle_id == x$cycle_id)
   link <- sprintf("ballots/index.qmd#ballot-%s", x$year)
   cat(
-    '::: {.featured-guide aria-label="Current Ballot Archive"}\n\n',
-    "[Ballot Archive]{.section-label}\n\n",
+    '::: {.featured-guide aria-label="Current ballot archive"}\n\n',
+    "[Ballot archive]{.section-label}\n\n",
     sprintf("## [%s](%s) {.unnumbered}\n\n", x$title, link),
     sprintf("%d Baltimore City ballot questions. Plain-language explanations, official wording, and sourced results.\n\n", count),
-    sprintf("[Explore The Ballot Archive \u2192](%s){.guide-button}\n\n", link),
+    sprintf("[Explore the ballot archive \u2192](%s){.guide-button}\n\n", link),
     ":::\n",
     sep = ""
   )

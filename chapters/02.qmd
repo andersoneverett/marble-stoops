@@ -1,22 +1,27 @@
 ---
-title: "Chapter 2"
-description: "How Baltimore City government divides power among the Mayor, City Council, Comptroller, Board of Estimates, and voters."
+title: "Chapter 2: Clearance & Concrete"
+subtitle: "1940s–1970s"
+description: "Mid-century urban renewal, blockbusting, the Route 40 Highway to Nowhere trench, and downtown clearance projects."
 ---
 
-## Overview
+::: {.chapter-status-bar}
+[1940s–1970s]{.chapter-era} [In draft]{.pill .draft}
+:::
 
-Understanding who holds authority—and where public accountability lives—is essential to following decisions from introduction to implementation. This chapter maps Baltimore's executive, legislative, and fiscal offices, including how the Mayor, City Council, Comptroller, and Board of Estimates interact.
+## Scope
 
-*Chapter narrative in development.*
+Between the 1940s and the 1970s, mid-century {{< glossary "urban renewal" >}}, blockbusting, highway clearance projects like the Route 40 Highway to Nowhere trench, and downtown redevelopment reshaped Baltimore's neighborhoods and municipal authority. Tracing who held power during those decades shows how executive authority, the {{< glossary "Board of Estimates" >}}, and the {{< glossary "City Charter" >}} governed public land and capital decisions.
 
-## Key Civic Concepts
+*Chapter prose in draft.*
+
+## Institutions and concepts
 
 - The structure and voting balance of the {{< glossary "Board of Estimates" >}}, and the independent role of the {{< glossary "Comptroller" >}}.
-- Checks and balances between branches: mayoral {{< glossary "veto" >}} power, Council {{< glossary "confirmation" >}} of agency heads, and the scope of an {{< glossary "executive order" >}}.
+- Checks and balances across City Hall: mayoral {{< glossary "veto" >}} power, Council {{< glossary "confirmation" >}} of agency heads, and the limits of an {{< glossary "executive order" >}}.
 - How structural changes reach voters through a Council referral, a {{< glossary "Charter Commission" >}} recommendation, or a citizen {{< glossary "petition" >}}—and how {{< glossary "redistricting" >}} shapes representation ahead of a {{< glossary "municipal election year" >}}.
 
-## Primary Charter & Ballot Connections
+## Primary sources
 
-- Review Articles III, IV, V, and VI in the [Baltimore City Charter](../charter/index.qmd) covering the City Council, Mayor, Comptroller, and Board of Estimates.
-- Compare 2024 and 2026 governance measures—including Police Department control, City Council size, and Board of Estimates reform—in the [Ballot Archive](../ballots/index.qmd).
-- Look up governance definitions in the [Civic Glossary](../glossary.qmd).
+- [Baltimore City Charter](../charter/index.qmd) — Articles III, IV, V, and VI governing the City Council, Mayor, Comptroller, and Board of Estimates.
+- [Ballot archive](../ballots/index.qmd) — 2024 and 2026 governance measures covering Police Department control, City Council size, and Board of Estimates reform.
+- [Civic glossary](../glossary.qmd) — governance and institutional definitions.
