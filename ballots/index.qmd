@@ -1,16 +1,26 @@
 ---
 title: "Ballot archive"
-subtitle: "The questions, the choices, and the recorded results."
-description: "Baltimore City ballot questions from the 2024 and 2026 elections, with official wording, plain-language summaries, arguments, and certified results."
+subtitle: "Baltimore City questions from 2024 and 2026, in plain language."
+description: "Official wording, plain-language summaries, sourced arguments, and certified vote totals for 17 Baltimore City ballot questions across 2024 and 2026."
 page-layout: article
 body-classes: top-level
 ---
 
-Explore Baltimore City ballot questions, one election at a time. Each question page pairs the official ballot wording with what the measure does, sourced arguments on both sides, and certified vote totals.
+Each question page pairs what the measure does with the verbatim official ballot text, sourced arguments on both sides, and certified vote counts from the Maryland State Board of Elections.
+
+## Certified 2026 results {#certified-2026}
+
+All nine Baltimore City questions on the November 3, 2026 ballot passed in the official returns posted by the [Maryland State Board of Elections](https://elections.maryland.gov/elections/2026/general_results/gen_qresults_2026_by_county_3_P.html) (295 of 295 election-day precincts reported, including early voting, election day, mail-in, and provisional ballots). Shares below count For and Against votes only.
+
+```{r}
+#| label: certified-2026-table
+#| results: asis
+source("R/publication.R")
+render_certified_results_table("2026-general", from = "ballots")
+```
 
 ```{r}
 #| label: ballot-archive
 #| results: asis
-source("R/publication.R")
 ballot_archive()
 ```

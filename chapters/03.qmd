@@ -4,24 +4,4 @@ subtitle: "1980s–Present"
 description: "Waterfront and corridor subsidies like TIFs and PILOTs alongside chronic vacant rowhouses and tangled ground-rent titles."
 ---
 
-::: {.chapter-status-bar}
-[1980s–Present]{.chapter-era} [In draft]{.pill .draft}
-:::
-
-## Scope
-
-Since the 1980s, Baltimore's fiscal landscape has paired large waterfront and corridor subsidies—such as {{< glossary "tax increment financing" >}} districts and payments in lieu of taxes—with chronic vacant rowhouses and tangled {{< glossary "ground rent" >}} titles across residential blocks. Examining the city's annual budget calendar, debt capacity, and dedicated funds clarifies how public resources flow across neighborhoods.
-
-*Chapter prose in draft.*
-
-## Institutions and concepts
-
-- How the city's {{< glossary "fiscal year" >}} operates, from {{< glossary "revenue estimates" >}} and {{< glossary "preliminary budget hearings" >}} to rules governing the {{< glossary "emergency fund" >}}.
-- Borrowing for long-term assets: how a municipal {{< glossary "bond" >}} finances the {{< glossary "capital improvement program" >}}, and why a city's {{< glossary "bond rating" >}} and {{< glossary "debt burden" >}} affect long-term costs.
-- Dedicated funding streams tied to {{< glossary "taxable property value" >}} or state programs, including {{< glossary "Highway User Revenue" >}}, the {{< glossary "Affordable Housing Trust Fund" >}}, the {{< glossary "21st Century Schools initiative" >}}, and the {{< glossary "Community Repair and Reinvestment Fund" >}}.
-
-## Primary sources
-
-- [Baltimore City Charter](../charter/index.qmd) — Article VI budget and fiscal provisions.
-- [Ballot archive](../ballots/index.qmd) — 2024 and 2026 bond packages (Questions A–D) and dedicated-fund charter amendments.
-- [Civic glossary](../glossary.qmd) — municipal finance and borrowing definitions.
+<!-- Unlisted chapter stub reserved for author drafting. -->

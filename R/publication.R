@@ -355,7 +355,7 @@ measure_result <- function(m) {
   )
   if (nzchar(m$results_checked)) {
     parts <- paste0(parts, sprintf(
-      '<p class="result-margin">Snapshot checked <time datetime="%s">%s</time>. This is a source-review date, not a certification date.</p>',
+      '<p class="result-margin">Official return checked <time datetime="%s">%s</time></p>',
       html_escape(m$results_checked), html_escape(m$results_checked)
     ))
   }
@@ -415,7 +415,7 @@ measure_sources <- function(m, s = read_data("sources")) {
     items <- c(items, sprintf('<li>Cited in the arguments: <a href="%s">%s</a>, %s</li>', html_escape(x$url), html_escape(x$title), html_escape(x$publisher)))
   }
   cat("\n## Sources\n\n")
-  raw_html_block(paste0("<ul>", paste(items, collapse = ""), "</ul>"))
+  raw_html_block(paste0('<div class="sources-quiet"><ul>', paste(items, collapse = ""), "</ul></div>"))
 }
 
 measure_effect_heading <- function(outcome) {
@@ -574,7 +574,7 @@ chapter_measures_table <- function(measures, from = "chapters", ballots = NULL) 
   invisible(NULL)
 }
 
-# One full page for one measure, in priority order: result, official question, what it does, arguments, sources.
+# One full page for one measure: summary first, official question, arguments, election result, quiet sources.
 # Rendered directly into static Markdown/HTML by scripts/build_measures.R at ballots/<year>/question-<letter>/index.qmd.
 measure_page <- function(cycle_id, letter, measures = NULL, ballots = NULL, sources = NULL, glossary = NULL) {
   m <- if (is.null(measures)) read_measures(cycle_id) else measures[measures$cycle_id == cycle_id, , drop = FALSE]
@@ -591,15 +591,15 @@ measure_page <- function(cycle_id, letter, measures = NULL, ballots = NULL, sour
   # Measure pages live at ballots/<year>/question-<letter>/index.qmd (two levels below ballots/index.qmd).
   cat(sprintf("[\u2190 %s](../../index.qmd#ballot-%s)\n\n", b$title, b$year))
   measure_tags(m)
-  measure_result(m)
-  measure_question(m)
   cat(sprintf("\n## %s\n\n", measure_effect_heading(m$outcome)))
   if_approved_html <- sprintf("<p>%s</p>", html_escape(m$if_approved))
   linked <- link_glossary_terms(if_approved_html, glossary = g, seen = character(), is_html = TRUE)
   raw_html_block(linked$text)
+  measure_question(m)
   measure_arguments(m, glossary = g, seen = linked$seen)
+  cat("\n## Election result\n\n")
+  measure_result(m)
   measure_sources(m, s = s)
-  measure_keywords(m)
 }
 
 ballot_status <- function(ms) {
@@ -621,10 +621,113 @@ ballot_archive <- function() {
     cat(escape_markdown_dollars(x$intro), "\n\n", sep = "")
     cards <- vapply(seq_len(nrow(ms)), function(j) {
       r <- ms[j, ]
-      sprintf('<a class="charter-card" href="%s/question-%s/"><small>Question %s \u00b7 %s</small><b>%s</b><small>%s</small></a>', x$year, tolower(r$letter), r$letter, html_escape(r$type), html_escape(r$title), html_escape(first_sentence(r$if_approved)))
+      has_counts <- nzchar(r$for_votes) && nzchar(r$against_votes)
+      f <- if (has_counts) as.numeric(r$for_votes) else NA_real_
+      a <- if (has_counts) as.numeric(r$against_votes) else NA_real_
+      share_html <- if (has_counts && is.finite(f + a) && f + a > 0) {
+        sprintf('<span class="card-share">%.1f%% For</span>', 100 * f / (f + a))
+      } else {
+        ""
+      }
+      chip_class <- if (identical(r$outcome, "Passed")) "outcome-chip outcome-passed" else if (identical(r$outcome, "Failed")) "outcome-chip outcome-failed" else "outcome-chip"
+      chip_html <- if (nzchar(r$outcome)) {
+        sprintf('<div class="card-outcome-row"><span class="%s">%s</span>%s</div>', chip_class, html_escape(r$outcome), share_html)
+      } else {
+        ""
+      }
+      sprintf(
+        '<a class="charter-card" href="%s/question-%s/"><small>Question %s \u00b7 %s</small><b>%s</b><small>%s</small>%s</a>',
+        x$year, tolower(r$letter), r$letter, html_escape(r$type), html_escape(r$title), html_escape(first_sentence(r$if_approved)), chip_html
+      )
     }, "")
     raw_html_block(paste0('<div class="charter-grid">\n', paste(cards, collapse = "\n"), "\n</div>"))
   }
+}
+
+# Three color-coded pillar doors driven by data/stats.csv (zero inline styles).
+render_pillar_doors <- function(stats = read_stats()) {
+  if (!nrow(stats)) return(invisible(NULL))
+  pillars <- list(
+    list(title = "Ballot archive", href = "ballots/index.html", cls = "pillar-card pillar-brick", unit = "questions"),
+    list(title = "City Charter", href = "charter/index.html", cls = "pillar-card pillar-teal", unit = "articles"),
+    list(title = "Civic glossary", href = "glossary.html", cls = "pillar-card pillar-gold", unit = "terms")
+  )
+  n <- min(nrow(stats), length(pillars))
+  cards <- vapply(seq_len(n), function(i) {
+    r <- stats[i, ]
+    p <- pillars[[i]]
+    sprintf(
+      paste0(
+        '<a class="%s" href="%s">',
+        '<span class="pillar-count">%s %s</span>',
+        '<h2 class="pillar-title">%s</h2>',
+        '<p class="pillar-desc">%s</p>',
+        '<span class="pillar-cta" aria-hidden="true">Open \u2192</span>',
+        '</a>'
+      ),
+      p$cls, p$href, html_escape(r$value), html_escape(p$unit), html_escape(p$title), html_escape(r$label)
+    )
+  }, "")
+  raw_html_block(paste0('<div class="pillar-grid">\n', paste(cards, collapse = "\n"), "\n</div>"))
+}
+
+# Compact summary list of certified ballot outcomes for the homepage (zero inline styles).
+render_latest_results <- function(cycle_id = "2026-general", from = "root") {
+  ms <- filter_measures(cycle_id = cycle_id)
+  if (!nrow(ms)) return(invisible(NULL))
+  b <- read_data("ballots")
+  bi <- b[b$cycle_id == cycle_id, , drop = FALSE]
+  year <- if (nrow(bi) == 1L) bi$year[1] else "2026"
+  rows <- vapply(seq_len(nrow(ms)), function(i) {
+    r <- ms[i, ]
+    f <- as.numeric(r$for_votes)
+    a <- as.numeric(r$against_votes)
+    pct <- if (is.finite(f + a) && f + a > 0) 100 * f / (f + a) else NA_real_
+    pct_label <- if (is.finite(pct)) sprintf("%.1f%% For", pct) else "Pending"
+    chip_class <- if (identical(r$outcome, "Passed")) "outcome-chip outcome-passed" else if (identical(r$outcome, "Failed")) "outcome-chip outcome-failed" else "outcome-chip"
+    href <- sprintf("ballots/%s/question-%s/index.html", year, tolower(r$letter))
+    bar_html <- if (is.finite(pct)) {
+      sprintf('<progress class="mini-progress" value="%.1f" max="100" aria-label="Question %s: %.1f percent For"></progress>', pct, html_escape(r$letter), pct)
+    } else {
+      ""
+    }
+    sprintf(
+      paste0(
+        '<a class="glance-row" href="%s">',
+        '<span class="glance-q">Question %s</span>',
+        '<span class="glance-title">%s</span>',
+        '<span class="glance-bar">%s</span>',
+        '<span class="glance-pct">%s</span>',
+        '<span class="%s">%s</span>',
+        '</a>'
+      ),
+      href, html_escape(r$letter), html_escape(r$title), bar_html, html_escape(pct_label), chip_class, html_escape(r$outcome)
+    )
+  }, "")
+  raw_html_block(paste0('<div class="results-glance" role="list">\n', paste(rows, collapse = "\n"), "\n</div>"))
+}
+
+# Full certified results table for ballots/index.qmd.
+render_certified_results_table <- function(cycle_id = "2026-general", from = "ballots") {
+  ms <- filter_measures(cycle_id = cycle_id)
+  if (!nrow(ms)) return(invisible(NULL))
+  b <- read_data("ballots")
+  rows <- vapply(seq_len(nrow(ms)), function(i) {
+    r <- ms[i, ]
+    f <- as.numeric(r$for_votes)
+    a <- as.numeric(r$against_votes)
+    pct <- if (is.finite(f + a) && f + a > 0) sprintf("%.1f%%", 100 * f / (f + a)) else "\u2014"
+    q_link <- measure_link(r$cycle_id, r$letter, label = sprintf("Question %s: %s", r$letter, r$title), from = from, measures = ms, ballots = b)
+    sprintf("| %s | %s | %s | %s | %s | %s |", q_link, r$type, format_votes(f), format_votes(a), pct, r$outcome)
+  }, "")
+  cat(
+    "| Question | Type | For | Against | For share | Outcome |\n",
+    "| :--- | :--- | ---: | ---: | ---: | :--- |\n",
+    paste(rows, collapse = "\n"),
+    "\n\n",
+    sep = ""
+  )
+  invisible(NULL)
 }
 
 featured_ballot <- function() {

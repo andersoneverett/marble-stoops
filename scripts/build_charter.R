@@ -98,6 +98,16 @@ blocks <- function(el) {
   paste(out[nzchar(out)], collapse = "\n")
 }
 
+clean_charter_html <- function(html) {
+  html <- gsub("\u00a0", " ", html, fixed = TRUE)
+  html <- gsub("\\bSection([0-9])", "Section \\1", html, perl = TRUE)
+  html <- gsub("\\bSection(<a\\b)", "Section \\1", html, perl = TRUE)
+  html <- gsub("\\{(<a\\b[^>]*>)", "\\1", html, perl = TRUE)
+  html <- gsub("\\{([^{}<>]*?)\\}", "\\1", html, perl = TRUE)
+  html <- gsub("([A-Za-z0-9.,;\"'\\)])\\}(?=</|\\.|$|\\s)", "\\1", html, perl = TRUE)
+  html
+}
+
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 unlink(list.files(out_dir, "[.]qmd$", full.names = TRUE))
 meta <- 'toc: true\ntoc-title: "In this article"\ntoc-depth: 3\npage-navigation: true\n'
@@ -123,10 +133,13 @@ for (i in seq_along(articles)) {
     }
     last <- s$trail
     num <- txt(s$node, "./num")
+    if (identical(nums[i], "I") && identical(num, "19") && !"18" %in% section_targets[[i]]) {
+      page <- c(page, "\n::: {.charter-note}\nNote: Section 18 is omitted in the City of Baltimore Law Library release.\n:::\n")
+    }
     level <- if (length(s$trail)) "###" else "##"
     page <- c(page,
               sprintf("\n%s \u00a7 %s. %s {#s-%s}\n", level, num, txt(s$node, "./heading"), slug(num)),
-              paste0("```{=html}\n", blocks(s$node), "\n```\n"))
+              paste0("```{=html}\n", clean_charter_html(blocks(s$node)), "\n```\n"))
   }
   writeLines(page, sprintf("%s/article-%02d.qmd", out_dir, i), useBytes = TRUE)
 }
@@ -137,7 +150,7 @@ cards <- vapply(seq_along(articles), function(i) {
           i, esc(nums[i]), esc(txt(articles[[i]], "./heading")), esc(d), counts[i], if (counts[i] == 1) "" else "s")
 }, "")
 landing <- c(
-  front("Charter of Baltimore City", "page-navigation: true\n"),
+  front("Charter of Baltimore City", 'description: "All eleven articles of the Baltimore City Charter in a readable, searchable edition."\npage-navigation: true\n'),
   source_note(CITY),
   "The Charter is Baltimore's governing document, often described as the City's constitution. Browse by article below, or use search in the top menu to find a word or phrase, such as lowest bidder or Board of Estimates.\n",
   "## Browse by article\n",

@@ -1,27 +1,7 @@
 ---
 title: "Chapter 1: Incorporation, Rowhouses & Redlining"
 subtitle: "1700s–1930s"
-description: "Baltimore's 1797 incorporation, brick rowhouses, marble stoops, ground rents, and the early covenants and redlining maps that drew the city's lines."
+description: "Baltimore's 1797 incorporation, brick rowhouses, marble stoops, ground rents, and early covenants and redlining."
 ---
 
-::: {.chapter-status-bar}
-[1700s–1930s]{.chapter-era} [In draft]{.pill .draft}
-:::
-
-## Scope
-
-Baltimore's neighborhoods rest on physical and legal patterns laid down between the city's 1797 incorporation and the 1930s—brick rowhouse blocks, white marble stoops, {{< glossary "ground rent" >}} leases, and the {{< glossary "restrictive covenant" display="restrictive covenants" >}} and federal {{< glossary "redlining" >}} maps that drew the city's lines. Grounded in {{< glossary "asset-based community development" >}}, the opening chapter traces how Baltimore's built environment and legal rules took shape from the block level outward.
-
-*Chapter prose in draft.*
-
-## Institutions and concepts
-
-- How the {{< glossary "city charter" >}} serves as Baltimore's foundational framework alongside everyday laws in the {{< glossary "city code" >}}.
-- How voters decide a {{< glossary "charter amendment" >}} at the ballot box, in contrast to an {{< glossary "ordinance" >}} enacted by the City Council.
-- Why shared physical assets—from {{< glossary "dedicated public park use" >}} along the waterfront to {{< glossary "minor privileges" >}} on neighborhood sidewalks—depend on clear title and municipal stewardship.
-
-## Primary sources
-
-- [Baltimore City Charter](../charter/index.qmd) — constitutional powers and public property protections.
-- [Ballot archive](../ballots/index.qmd) — 2024 and 2026 votes on neighborhood development, parks, and housing.
-- [Civic glossary](../glossary.qmd) — plain-language legal and historical definitions.
+<!-- Unlisted chapter stub reserved for author drafting. -->

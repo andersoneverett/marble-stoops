@@ -1,6 +1,6 @@
 # Marble Stoops
 
-A work of Baltimore urban history and political science grounded in asset-based community development (ABCD)—pairing five chapters with certified 2024 and 2026 Baltimore City ballot archives, a searchable edition of the City Charter, and a central civic glossary. Built with Quarto and R.
+A public civic reference for Baltimore City—bringing together certified 2024 and 2026 ballot archives, a searchable edition of the Baltimore City Charter, and a plain-language civic glossary. Built with Quarto and R.
 
 Published URL: https://andersoneverett.github.io/marble-stoops/
 
@@ -41,14 +41,15 @@ Rscript build.R preview
 
 ## Civic glossary & shortcode support
 
-Plain-language definitions live in `glossary.yml` and render on `glossary.qmd` as a searchable A–Z directory. Chapters use `{{< glossary "term" >}}` shortcodes backed by a self-contained Quarto extension in `_extensions/glossary/` (compatible with the `glossary:` config in `_quarto.yml`), so offline and CI builds work with zero extra downloads.
+Plain-language definitions live in `glossary.yml` and render on `glossary.qmd` as a searchable A–Z directory. Shortcodes (`{{< glossary "term" >}}`) are backed by a self-contained Quarto extension in `_extensions/glossary/` (matching the `glossary:` config in `_quarto.yml`), so offline and CI builds work with zero extra downloads.
 
 ## Project structure
 
-- `chapters/01.qmd`–`05.qmd` — five numbered chapters of Baltimore urban history and political science
+- `index.qmd`, `ballots/index.qmd`, `glossary.qmd`, `about.qmd`, `privacy.qmd` — public pages
+- `chapters/01.qmd`–`05.qmd` — unlisted chapter previews (`noindex`, `search: false`) reserved for drafting
 - `glossary.yml` & `glossary.qmd` — central civic glossary data and A–Z directory
 - `data/` — structured source records (`ballots.csv`, `measures.csv`, `sources.csv`, `datasets.csv`, `chapters.csv`, `stats.csv`, `charter.csv`, `charter-release.txt`, `charter.xml`, and local `data/raw/` staging)
 - `_ballot_text/` — verbatim official ballot wording fragments
-- `images/` — documentary visual assets (including `images/hero-stoops.png`)
-- `styles.scss` — light/dark editorial theme (`cosmo` / `darkly` with `Newsreader` and `Archivo`)
+- `images/` — documentary visual assets (`images/hero-stoops.png`)
+- `styles.scss` — light-only editorial theme (`cosmo` with `Fraunces`, `Newsreader`, and `Public Sans`)
 - [AGENTS.md](AGENTS.md) — contributor and editorial workflow notes

@@ -17,6 +17,8 @@ project:
     - ballots/index.qmd
     - ballots/*/question-*/index.qmd
     - charter/*.qmd
+# TODO: Fill in your preferred corrections contact email below before publishing contact links.
+corrections_email: ""
 glossary:
   path: glossary.yml
   popup: click
@@ -24,16 +26,13 @@ glossary:
 website:
   title: "Marble Stoops"
   site-url: "https://andersoneverett.github.io/marble-stoops"
-  description: "Baltimore urban history and political science—five chapters paired with certified ballot archives, the City Charter, and a civic glossary."
+  description: "Baltimore's ballot questions in plain language, a searchable City Charter, and a plain-language civic glossary."
   open-graph: true
   navbar:
+    pinned: true
     title: "Marble Stoops"
     search: true
     left:
-      - href: index.qmd
-        text: Home
-      - href: chapters/01.qmd
-        text: Chapters
       - href: ballots/index.qmd
         text: Ballot archive
       - href: charter/index.qmd
@@ -46,20 +45,6 @@ website:
     location: navbar
     type: overlay
   sidebar:
-    - id: chapters
-      title: "Chapters"
-      style: docked
-      contents:
-        - text: "Chapter 1: Incorporation, Rowhouses & Redlining"
-          href: chapters/01.qmd
-        - text: "Chapter 2: Clearance & Concrete"
-          href: chapters/02.qmd
-        - text: "Chapter 3: The Two Baltimores"
-          href: chapters/03.qmd
-        - text: "Chapter 4: The Rules of the Canvas"
-          href: chapters/04.qmd
-        - text: "Chapter 5: From the Stoop Up"
-          href: chapters/05.qmd
     - id: charter
       title: "Baltimore City Charter"
       style: docked
@@ -78,14 +63,8 @@ website:
         - charter/article-10.qmd
         - charter/article-11.qmd
   page-footer:
-    left: |
-      <div class="ms-footer-col">
-      <strong class="ms-footer-brand">Marble Stoops</strong>
-      <span class="ms-footer-meta">Everett Anderson · <span id="bb-year">2026</span> · Built with Quarto and R.</span>
-      </div>
+    left: 'Marble Stoops · Everett Anderson · `<span id="bb-year">2026</span>`{=html}'
     right:
-      - text: Chapters
-        href: chapters/01.qmd
       - text: Ballot archive
         href: ballots/index.qmd
       - text: City Charter
@@ -94,13 +73,11 @@ website:
         href: glossary.qmd
       - text: About
         href: about.qmd
-      - text: Privacy policy
+      - text: Privacy
         href: privacy.qmd
 format:
   html:
-    theme:
-      light: [cosmo, styles.scss]
-      dark: [darkly, styles.scss]
+    theme: [cosmo, styles.scss]
     toc: false
     lang: en
     link-external-newwindow: true
@@ -108,7 +85,7 @@ format:
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     include-after-body:
       - text: |
           <script>

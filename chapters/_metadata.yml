@@ -1,4 +1,7 @@
+search: false
 page-navigation: true
 toc: true
 toc-title: "In this chapter"
 body-classes: chapter-page
+include-in-header:
+  - text: '<meta name="robots" content="noindex" />'

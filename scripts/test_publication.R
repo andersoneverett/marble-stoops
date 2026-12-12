@@ -47,6 +47,9 @@ stopifnot(
   grepl("(../../index.qmd#ballot-2026)", page_2026_f, fixed = TRUE),
   grepl("## What it does", page_2026_f, fixed = TRUE),
   !grepl("## If Approved", page_2026_f, fixed = TRUE),
+  !grepl("Also known as:", page_2026_f, fixed = TRUE),
+  !grepl("Snapshot checked", page_2026_f, fixed = TRUE),
+  regexpr("## What it does", page_2026_f, fixed = TRUE) < regexpr("## The question", page_2026_f, fixed = TRUE),
   grepl('class="glossary"', page_2026_f, fixed = TRUE)
 )
 page_2024_h <- paste(capture.output(measure_page("2024-general", "H")), collapse = "\n")
@@ -87,7 +90,7 @@ lnk_ch <- measure_link("2026-general", "A")
 lnk_root <- measure_link("2024-general", "H", label = "2024 Question H", from = "root")
 lnk_bal <- measure_link("2026-general", "I", from = "ballots")
 stopifnot(
-  identical(lnk_ch, "[2026 Question A: Affordable Housing](../ballots/2026/question-a/index.qmd)"),
+  identical(lnk_ch, "[2026 Question A: Affordable housing](../ballots/2026/question-a/index.qmd)"),
   identical(lnk_root, "[2024 Question H](ballots/2024/question-h/index.qmd)"),
   identical(lnk_bal, "[2026 Question I: Baltimore Baby Fund](2026/question-i/index.qmd)")
 )
@@ -150,21 +153,23 @@ local({
   stopifnot(isTRUE(bad_ds_id), isTRUE(bad_ds_file))
 })
 
-# Homepage chapters & stats strip checks: read_chapters(), read_stats(), render_stats_strip(), render_chapter_list()
+# Homepage & public pillar checks: read_chapters(), read_stats(), render_pillar_doors(), render_latest_results(), render_certified_results_table()
 chs <- read_chapters()
 sts <- read_stats()
-stopifnot(nrow(chs) == 5L, nrow(sts) == 4L, all(chs$status == "In draft"))
-stats_html <- paste(capture.output(render_stats_strip(sts)), collapse = "\n")
-chapters_html <- paste(capture.output(render_chapter_list(chs)), collapse = "\n")
+stopifnot(nrow(chs) == 5L, nrow(sts) == 3L, all(chs$status == "In draft"))
+pillar_html <- paste(capture.output(render_pillar_doors(sts)), collapse = "\n")
+glance_html <- paste(capture.output(render_latest_results()), collapse = "\n")
+table_html <- paste(capture.output(render_certified_results_table()), collapse = "\n")
 stopifnot(
-  grepl('class="stats-strip"', stats_html, fixed = TRUE),
-  grepl('class="stat-card"', stats_html, fixed = TRUE),
-  !grepl('style=', stats_html, fixed = TRUE),
-  grepl('class="chapter-list"', chapters_html, fixed = TRUE),
-  grepl('class="big-no"', chapters_html, fixed = TRUE),
-  grepl('class="pill draft">In draft</span>', chapters_html, fixed = TRUE),
-  grepl('href="chapters/01.html"', chapters_html, fixed = TRUE),
-  !grepl('style=', chapters_html, fixed = TRUE)
+  grepl('class="pillar-grid"', pillar_html, fixed = TRUE),
+  grepl('pillar-brick', pillar_html, fixed = TRUE),
+  grepl('pillar-teal', pillar_html, fixed = TRUE),
+  grepl('pillar-gold', pillar_html, fixed = TRUE),
+  !grepl('style=', pillar_html, fixed = TRUE),
+  grepl('class="results-glance"', glance_html, fixed = TRUE),
+  grepl('outcome-passed', glance_html, fixed = TRUE),
+  !grepl('style=', glance_html, fixed = TRUE),
+  grepl('| Question | Type | For | Against | For share | Outcome |', table_html, fixed = TRUE)
 )
 
 message("Publication regression checks passed for ", nrow(m), " measures, ", nrow(gl), " glossary terms, ", nrow(chs), " chapters, and dataset loaders.")

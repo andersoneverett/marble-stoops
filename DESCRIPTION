@@ -1,7 +1,7 @@
 Package: marblestoops
-Title: Marble Stoops: Baltimore Urban History and Political Science
+Title: Marble Stoops: Baltimore Ballot Archive, City Charter, and Civic Glossary
 Version: 0.1.0
-Description: A work of Baltimore urban history and political science grounded in asset-based community development, pairing five chapters with primary ballot and City Charter records.
+Description: A public civic reference for Baltimore City built with Quarto and R, bringing together certified ballot archives, the City Charter, and a plain-language civic glossary.
 Depends:
     R (>= 4.2)
 Imports:
