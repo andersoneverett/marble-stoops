@@ -17,8 +17,7 @@ project:
     - ballots/index.qmd
     - ballots/*/question-*/index.qmd
     - charter/*.qmd
-# TODO: Fill in your preferred corrections contact email below before publishing contact links.
-corrections_email: ""
+corrections_email: "correction@marblestoop.com"
 glossary:
   path: glossary.yml
   popup: click

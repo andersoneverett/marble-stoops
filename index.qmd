@@ -61,7 +61,7 @@ render_latest_results("2026-general")
 <section class="home-about" aria-labelledby="about-heading">
   <p class="ms-eyebrow">About</p>
   <h2 id="about-heading">Built in Baltimore, sourced to public records</h2>
-  <p>Everett Anderson, a Baltimore student and writer, built Marble Stoops as an independent, sourced, plain-language civic reference for city residents. Every ballot summary, vote total, and Charter cross-reference links back to official filings and verified local reporting.</p>
+  <p>Everett Anderson, a Baltimore student and writer, built Marble Stoops as an independent, sourced, plain-language civic reference for city residents. Every ballot summary, vote total, and Charter cross-reference links back to official filings and verified local reporting. Send corrections to <a href="mailto:correction@marblestoop.com">correction@marblestoop.com</a>.</p>
   <p class="home-about-link"><a href="about.html">How Marble Stoops works, editorial standards, and corrections →</a></p>
 </section>
 ```

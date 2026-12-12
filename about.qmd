@@ -20,7 +20,7 @@ Marble Stoops is written and maintained by **Everett Anderson**, a Baltimore stu
 
 ## Corrections
 
-Records, summaries, and vote totals are maintained directly from official filings rather than automated election feeds. If you spot a factual error or broken record link, corrections are logged on the affected page with the date of the revision. *(A public corrections email has not yet been configured in `corrections_email` in `_quarto.yml`.)*
+Records, summaries, and vote totals are maintained directly from official filings rather than automated election feeds. If you spot a factual error or broken record link, email [correction@marblestoop.com](mailto:correction@marblestoop.com). Corrections are logged on the affected page with the date of the revision.
 
 ## Sources and editorial standards {#editorial-standards}
 
