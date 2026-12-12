@@ -30,6 +30,19 @@ g_text <- paste(official_narrative(g$text_path)$paras, collapse = "\n\n")
 stopifnot(grepl("LEGISLATION, BUDGET, AND BOARD OF ESTIMATES\n\nQuestion G", g_text, fixed = TRUE))
 g_page <- paste(capture.output(measure_question(g)), collapse = "\n")
 stopifnot(grepl("Source note:", g_page, fixed = TRUE))
+# Ensure 2026 ballot choices render as a flat list (no broken nested indentation on AGAINST)
+stopifnot(
+  grepl("\n* FOR Charter Amendment\n* AGAINST Charter Amendment", g_page, fixed = TRUE),
+  !grepl("  * AGAINST", g_page, fixed = TRUE)
+)
+# Ensure measure_description() returns complete sentence without truncation or repeated Question prefix
+b_all <- read_data("ballots")
+for (i in seq_len(nrow(m))) {
+  r <- m[i, ]
+  bx <- b_all[b_all$cycle_id == r$cycle_id, , drop = FALSE][1, ]
+  desc <- measure_description(r, bx)
+  stopifnot(!grepl("\\.\\.\\.$", desc), !startsWith(desc, "Question "))
+}
 
 zero <- f
 zero$for_votes <- "0"; zero$against_votes <- "0"; zero$outcome <- "Failed"
@@ -153,23 +166,18 @@ local({
   stopifnot(isTRUE(bad_ds_id), isTRUE(bad_ds_file))
 })
 
-# Homepage & public pillar checks: read_chapters(), read_stats(), render_pillar_doors(), render_latest_results(), render_certified_results_table()
+# Homepage & public pillar checks: read_chapters(), read_stats(), render_pillar_doors()
 chs <- read_chapters()
 sts <- read_stats()
 stopifnot(nrow(chs) == 5L, nrow(sts) == 3L, all(chs$status == "In draft"))
-pillar_html <- paste(capture.output(render_pillar_doors(sts)), collapse = "\n")
-glance_html <- paste(capture.output(render_latest_results()), collapse = "\n")
-table_html <- paste(capture.output(render_certified_results_table()), collapse = "\n")
+pillar_html <- paste(capture.output(render_pillar_doors()), collapse = "\n")
 stopifnot(
   grepl('class="pillar-grid"', pillar_html, fixed = TRUE),
   grepl('pillar-brick', pillar_html, fixed = TRUE),
   grepl('pillar-teal', pillar_html, fixed = TRUE),
   grepl('pillar-gold', pillar_html, fixed = TRUE),
-  !grepl('style=', pillar_html, fixed = TRUE),
-  grepl('class="results-glance"', glance_html, fixed = TRUE),
-  grepl('outcome-passed', glance_html, fixed = TRUE),
-  !grepl('style=', glance_html, fixed = TRUE),
-  grepl('| Question | Type | For | Against | For share | Outcome |', table_html, fixed = TRUE)
+  !grepl('17 questions|11 articles|48 terms', pillar_html),
+  !grepl('style=', pillar_html, fixed = TRUE)
 )
 
 message("Publication regression checks passed for ", nrow(m), " measures, ", nrow(gl), " glossary terms, ", nrow(chs), " chapters, and dataset loaders.")

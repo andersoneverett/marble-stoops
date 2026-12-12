@@ -69,6 +69,10 @@ main.content {
   max-width: 52rem;
 }
 
+.ms-home #title-block-header {
+  display: none;
+}
+
 .ms-home main.content {
   max-width: 64rem;
   margin-inline: auto;
@@ -550,85 +554,6 @@ mark.search-match,
   margin-top: 0.35rem;
 }
 
-/* Latest certified results at a glance */
-.results-glance {
-  background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-  overflow: hidden;
-}
-
-.glance-row {
-  display: grid;
-  grid-template-columns: 6.2rem minmax(0, 1.4fr) minmax(5rem, 0.7fr) 5.2rem auto;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 44px;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none !important;
-  color: var(--ink);
-  transition: background-color 0.12s ease;
-}
-
-.glance-row:last-child {
-  border-bottom: 0;
-}
-
-.glance-row:hover {
-  background-color: var(--paper);
-}
-
-.glance-q {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-.glance-title {
-  font-family: var(--font-body);
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.glance-bar {
-  display: flex;
-  align-items: center;
-}
-
-progress.mini-progress {
-  width: 100%;
-  height: 0.55rem;
-  appearance: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  overflow: hidden;
-  background-color: var(--paper);
-}
-
-progress.mini-progress::-webkit-progress-bar {
-  background-color: var(--paper);
-}
-
-progress.mini-progress::-webkit-progress-value {
-  background-color: var(--teal);
-}
-
-progress.mini-progress::-moz-progress-bar {
-  background-color: var(--teal);
-}
-
-.glance-pct {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .outcome-chip {
   display: inline-flex;
   align-items: center;
@@ -789,6 +714,15 @@ h2.ballot-heading {
 
 .official-quote p:last-child {
   margin-bottom: 0;
+}
+
+.official-quote ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.35rem;
+}
+
+.official-quote li {
+  margin-bottom: 0.25rem;
 }
 
 .source-note,
@@ -1258,37 +1192,6 @@ button.glossary.is-open .def {
   html,
   body {
     font-size: 1rem;
-  }
-
-  .ms-band-paper {
-    padding: 1.4rem 1rem;
-  }
-
-  .glance-row {
-    grid-template-columns: 1fr auto;
-    gap: 0.35rem 0.75rem;
-    padding: 0.8rem 0.85rem;
-  }
-
-  .glance-q {
-    grid-column: 1 / 2;
-  }
-
-  .glance-pct {
-    grid-column: 2 / 3;
-    grid-row: 1;
-  }
-
-  .glance-title {
-    grid-column: 1 / -1;
-  }
-
-  .glance-bar {
-    grid-column: 1 / 2;
-  }
-
-  .outcome-chip {
-    grid-column: 2 / 3;
   }
 
   .decision-grid {

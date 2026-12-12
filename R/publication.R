@@ -301,7 +301,7 @@ official_narrative <- function(path) {
     if (grepl("^[A-Z][A-Z ,&/-]+$", trimws(line))) c(line, "") else line
   }), use.names = FALSE)
   groups <- cumsum(!nzchar(trimws(q)))
-  paras <- vapply(split(q, groups), function(p) trimws(paste(p[nzchar(trimws(p))], collapse = "\n")), "")
+  paras <- vapply(split(q, groups), function(p) paste(trimws(p[nzchar(trimws(p))]), collapse = "\n"), "")
   list(paras = unname(paras[nzchar(paras)]))
 }
 
@@ -310,13 +310,7 @@ raw_html_block <- function(html) {
 }
 
 measure_description <- function(m, b) {
-  summary_text <- first_sentence(m$if_approved)
-  desc <- sprintf("Question %s (%s): %s", m$letter, b$title, summary_text)
-  desc <- yaml_escape(desc)
-  if (nchar(desc) > 180L) {
-    desc <- paste0(sub("\\s+\\S*$", "", substr(desc, 1L, 177L)), "...")
-  }
-  desc
+  yaml_escape(first_sentence(m$if_approved))
 }
 
 measure_tags <- function(m) {
@@ -644,90 +638,42 @@ ballot_archive <- function() {
   }
 }
 
-# Three color-coded pillar doors driven by data/stats.csv (zero inline styles).
-render_pillar_doors <- function(stats = read_stats()) {
-  if (!nrow(stats)) return(invisible(NULL))
+# Three color-coded pillar doors for the homepage (zero inline styles, no stat-counting).
+render_pillar_doors <- function() {
   pillars <- list(
-    list(title = "Ballot archive", href = "ballots/index.html", cls = "pillar-card pillar-brick", unit = "questions"),
-    list(title = "City Charter", href = "charter/index.html", cls = "pillar-card pillar-teal", unit = "articles"),
-    list(title = "Civic glossary", href = "glossary.html", cls = "pillar-card pillar-gold", unit = "terms")
+    list(
+      title = "Ballot archive",
+      href = "ballots/index.html",
+      cls = "pillar-card pillar-brick",
+      desc = "Read what Baltimore's 2024 and 2026 ballot questions actually did, see the arguments on both sides, and check the certified vote."
+    ),
+    list(
+      title = "City Charter",
+      href = "charter/index.html",
+      cls = "pillar-card pillar-teal",
+      desc = "Search Baltimore's governing rules by topic or article—from the Board of Estimates to contracts, parks, and city departments."
+    ),
+    list(
+      title = "Civic glossary",
+      href = "glossary.html",
+      cls = "pillar-card pillar-gold",
+      desc = "Look up plain-language definitions for ground rent, general obligation bonds, franchises, minor privileges, and other city terms."
+    )
   )
-  n <- min(nrow(stats), length(pillars))
-  cards <- vapply(seq_len(n), function(i) {
-    r <- stats[i, ]
+  cards <- vapply(seq_along(pillars), function(i) {
     p <- pillars[[i]]
     sprintf(
       paste0(
         '<a class="%s" href="%s">',
-        '<span class="pillar-count">%s %s</span>',
         '<h2 class="pillar-title">%s</h2>',
         '<p class="pillar-desc">%s</p>',
         '<span class="pillar-cta" aria-hidden="true">Open \u2192</span>',
         '</a>'
       ),
-      p$cls, p$href, html_escape(r$value), html_escape(p$unit), html_escape(p$title), html_escape(r$label)
+      p$cls, p$href, html_escape(p$title), html_escape(p$desc)
     )
   }, "")
   raw_html_block(paste0('<div class="pillar-grid">\n', paste(cards, collapse = "\n"), "\n</div>"))
-}
-
-# Compact summary list of certified ballot outcomes for the homepage (zero inline styles).
-render_latest_results <- function(cycle_id = "2026-general", from = "root") {
-  ms <- filter_measures(cycle_id = cycle_id)
-  if (!nrow(ms)) return(invisible(NULL))
-  b <- read_data("ballots")
-  bi <- b[b$cycle_id == cycle_id, , drop = FALSE]
-  year <- if (nrow(bi) == 1L) bi$year[1] else "2026"
-  rows <- vapply(seq_len(nrow(ms)), function(i) {
-    r <- ms[i, ]
-    f <- as.numeric(r$for_votes)
-    a <- as.numeric(r$against_votes)
-    pct <- if (is.finite(f + a) && f + a > 0) 100 * f / (f + a) else NA_real_
-    pct_label <- if (is.finite(pct)) sprintf("%.1f%% For", pct) else "Pending"
-    chip_class <- if (identical(r$outcome, "Passed")) "outcome-chip outcome-passed" else if (identical(r$outcome, "Failed")) "outcome-chip outcome-failed" else "outcome-chip"
-    href <- sprintf("ballots/%s/question-%s/index.html", year, tolower(r$letter))
-    bar_html <- if (is.finite(pct)) {
-      sprintf('<progress class="mini-progress" value="%.1f" max="100" aria-label="Question %s: %.1f percent For"></progress>', pct, html_escape(r$letter), pct)
-    } else {
-      ""
-    }
-    sprintf(
-      paste0(
-        '<a class="glance-row" href="%s">',
-        '<span class="glance-q">Question %s</span>',
-        '<span class="glance-title">%s</span>',
-        '<span class="glance-bar">%s</span>',
-        '<span class="glance-pct">%s</span>',
-        '<span class="%s">%s</span>',
-        '</a>'
-      ),
-      href, html_escape(r$letter), html_escape(r$title), bar_html, html_escape(pct_label), chip_class, html_escape(r$outcome)
-    )
-  }, "")
-  raw_html_block(paste0('<div class="results-glance" role="list">\n', paste(rows, collapse = "\n"), "\n</div>"))
-}
-
-# Full certified results table for ballots/index.qmd.
-render_certified_results_table <- function(cycle_id = "2026-general", from = "ballots") {
-  ms <- filter_measures(cycle_id = cycle_id)
-  if (!nrow(ms)) return(invisible(NULL))
-  b <- read_data("ballots")
-  rows <- vapply(seq_len(nrow(ms)), function(i) {
-    r <- ms[i, ]
-    f <- as.numeric(r$for_votes)
-    a <- as.numeric(r$against_votes)
-    pct <- if (is.finite(f + a) && f + a > 0) sprintf("%.1f%%", 100 * f / (f + a)) else "\u2014"
-    q_link <- measure_link(r$cycle_id, r$letter, label = sprintf("Question %s: %s", r$letter, r$title), from = from, measures = ms, ballots = b)
-    sprintf("| %s | %s | %s | %s | %s | %s |", q_link, r$type, format_votes(f), format_votes(a), pct, r$outcome)
-  }, "")
-  cat(
-    "| Question | Type | For | Against | For share | Outcome |\n",
-    "| :--- | :--- | ---: | ---: | ---: | :--- |\n",
-    paste(rows, collapse = "\n"),
-    "\n\n",
-    sep = ""
-  )
-  invisible(NULL)
 }
 
 featured_ballot <- function() {

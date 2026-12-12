@@ -1,7 +1,6 @@
 ---
-title: "Marble Stoops"
 pagetitle: "Marble Stoops — Baltimore ballot archive, City Charter, and civic glossary"
-description: "Baltimore's ballot questions in plain language, the City Charter you can actually search, and the civic terms nobody explains."
+description: "How Baltimore decisions get made—from the City Charter rules at City Hall to the questions on your ballot, explained in plain language."
 page-layout: full
 title-block-style: none
 body-classes: ms-home
@@ -13,11 +12,11 @@ body-classes: ms-home
     <div class="ms-hero-copy">
       <p class="ms-eyebrow">BALTIMORE, MARYLAND</p>
       <h1 id="ms-hero-title" class="ms-title">Marble Stoops</h1>
-      <p class="ms-dek">Baltimore's ballot questions in plain language, the City Charter you can actually search, and the civic terms nobody explains.</p>
-      <p class="ms-thesis">Set at the threshold between private home and public street, Baltimore's marble stoops are where neighborhood life meets city government—and this project brings together the public records behind both.</p>
+      <p class="ms-dek">How Baltimore decisions get made—from the Charter rules at City Hall to the questions on your ballot, in plain language.</p>
+      <p class="ms-thesis">Set at the threshold between private home and public street, Baltimore's marble stoops are where neighborhood life meets city government. Use the tools below to read what voters decided, search the City Charter, and look up the terms that keep showing up in local debates.</p>
       <div class="ms-actions">
         <a class="ms-btn ms-btn-brick" href="ballots/index.html">Ballot archive</a>
-        <a class="ms-btn ms-btn-teal" href="charter/index.html">Read the Charter</a>
+        <a class="ms-btn ms-btn-teal" href="charter/index.html">City Charter</a>
       </div>
     </div>
     <figure class="ms-figure">
@@ -40,28 +39,10 @@ render_pillar_doors()
 ```{=html}
 </section>
 
-<section class="ms-band-paper" aria-labelledby="latest-results-heading">
-  <div class="ms-section-head">
-    <p class="ms-eyebrow">November 3, 2026 general election</p>
-    <h2 id="latest-results-heading">Latest results at a glance</h2>
-    <p class="ms-section-lead">Certified Baltimore City returns from the Maryland State Board of Elections for Questions A through I.</p>
-  </div>
-```
-
-```{r}
-#| label: home-latest-results
-#| results: asis
-render_latest_results("2026-general")
-```
-
-```{=html}
-  <p class="glance-footer"><a href="ballots/index.html#certified-2026">View the full certified results table and 2024 ballot archive →</a></p>
-</section>
-
 <section class="home-about" aria-labelledby="about-heading">
   <p class="ms-eyebrow">About</p>
-  <h2 id="about-heading">Built in Baltimore, sourced to public records</h2>
-  <p>Everett Anderson, a Baltimore student and writer, built Marble Stoops as an independent, sourced, plain-language civic reference for city residents. Every ballot summary, vote total, and Charter cross-reference links back to official filings and verified local reporting. Send corrections to <a href="mailto:correction@marblestoop.com">correction@marblestoop.com</a>.</p>
-  <p class="home-about-link"><a href="about.html">How Marble Stoops works, editorial standards, and corrections →</a></p>
+  <h2 id="about-heading">Plain-language civic reference for Baltimore</h2>
+  <p>Everett Anderson, a Baltimore student and writer, builds and maintains Marble Stoops independently of city government and political campaigns. Every ballot summary, vote count, and Charter page links back to the public record behind it. Send corrections to <a href="mailto:correction@marblestoop.com">correction@marblestoop.com</a>.</p>
+  <p class="home-about-link"><a href="about.html">About the project, sources, and standards →</a></p>
 </section>
 ```
