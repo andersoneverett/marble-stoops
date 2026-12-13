@@ -121,7 +121,7 @@ return {
     end
 
     local html = string.format(
-      '<button type="button" class="glossary" aria-expanded="false" data-glossary-term="%s">%s<span class="def" role="tooltip">%s</span></button>',
+      '<button type="button" class="glossary" aria-expanded="false" data-glossary-term="%s">%s<span class="def" role="note" hidden>%s</span></button>',
       html_escape(entry and entry.term or term),
       html_escape(display),
       html_escape(def)

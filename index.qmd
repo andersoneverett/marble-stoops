@@ -20,7 +20,7 @@ body-classes: ms-home
       </div>
     </div>
     <figure class="ms-figure">
-      <img src="images/hero-stoops.png" alt="Baltimore red-brick rowhouses with white marble stoops and wrought-iron railings">
+      <img src="images/hero-stoops.png" width="1152" height="864" loading="eager" decoding="async" alt="Baltimore red-brick rowhouses with white marble stoops and wrought-iron railings">
       <figcaption class="ms-caption">Baltimore rowhouses and white marble stoops.</figcaption>
     </figure>
   </div>
@@ -43,6 +43,6 @@ render_pillar_doors()
   <p class="ms-eyebrow">About</p>
   <h2 id="about-heading">Plain-language civic reference for Baltimore</h2>
   <p>Everett Anderson, a Baltimore student and writer, builds and maintains Marble Stoops independently of city government and political campaigns. Every ballot summary, vote count, and Charter page links back to the public record behind it. Send corrections to <a href="mailto:correction@marblestoop.com">correction@marblestoop.com</a>.</p>
-  <p class="home-about-link"><a href="about.html">About the project, sources, and standards →</a></p>
+  <p class="home-about-link"><a href="about.html">About the project, sources, and standards <span aria-hidden="true">→</span></a></p>
 </section>
 ```

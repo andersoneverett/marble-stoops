@@ -216,7 +216,7 @@ glossary_button_html <- function(term, display, def) {
   safe_def <- gsub("$", "&#36;", html_escape(def), fixed = TRUE)
   safe_display <- gsub("$", "&#36;", html_escape(display), fixed = TRUE)
   sprintf(
-    '<button type="button" class="glossary" aria-expanded="false" data-glossary-term="%s">%s<span class="def" role="tooltip">%s</span></button>',
+    '<button type="button" class="glossary" aria-expanded="false" data-glossary-term="%s">%s<span class="def" role="note" hidden>%s</span></button>',
     html_escape(term), safe_display, safe_def
   )
 }
@@ -359,7 +359,7 @@ measure_result <- function(m) {
     parts <- paste0(
       parts,
       sprintf('<div class="result-counts"><span class="%s">For <strong>%.1f%%</strong> \u00b7 %s votes</span><span class="%s">Against <strong>%.1f%%</strong> \u00b7 %s votes</span></div>', side[1], fp, format_votes(f), side[2], ap, format_votes(a)),
-      sprintf('<div class="vote-bar" role="img" aria-label="For %.1f percent; Against %.1f percent"><span class="%s" style="width:%.8f%%"></span><span class="%s" style="width:%.8f%%"></span></div><p class="result-margin">Margin: %.1f percentage points</p>', fp, ap, side[1], fp, side[2], ap, abs(fp - ap))
+      sprintf('<div class="vote-bar" role="img" aria-label="For %.1f percent; Against %.1f percent"><span class="%s" style="width:%.8f%%" aria-hidden="true"></span><span class="%s" style="width:%.8f%%" aria-hidden="true"></span></div><p class="result-margin">Margin: %.1f percentage points</p>', fp, ap, side[1], fp, side[2], ap, abs(fp - ap))
     )
   }
   raw_html_block(paste0(parts, "</div>"))
@@ -583,7 +583,7 @@ measure_page <- function(cycle_id, letter, measures = NULL, ballots = NULL, sour
   g <- if (is.null(glossary)) read_glossary() else glossary
 
   # Measure pages live at ballots/<year>/question-<letter>/index.qmd (two levels below ballots/index.qmd).
-  cat(sprintf("[\u2190 %s](../../index.qmd#ballot-%s)\n\n", b$title, b$year))
+  cat(sprintf('[<span aria-hidden="true">\u2190</span> %s](../../index.qmd#ballot-%s)\n\n', b$title, b$year))
   measure_tags(m)
   cat(sprintf("\n## %s\n\n", measure_effect_heading(m$outcome)))
   if_approved_html <- sprintf("<p>%s</p>", html_escape(m$if_approved))
@@ -686,7 +686,7 @@ featured_ballot <- function() {
     "[Ballot archive]{.section-label}\n\n",
     sprintf("## [%s](%s) {.unnumbered}\n\n", x$title, link),
     sprintf("%d Baltimore City ballot questions. Plain-language explanations, official wording, and sourced results.\n\n", count),
-    sprintf("[Explore the ballot archive \u2192](%s){.guide-button}\n\n", link),
+    sprintf('[Explore the ballot archive <span aria-hidden="true">\u2192</span>](%s){.guide-button}\n\n', link),
     ":::\n",
     sep = ""
   )

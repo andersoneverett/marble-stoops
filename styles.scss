@@ -26,6 +26,7 @@ $line-height-base: 1.65 !default;
   --teal-hover: #0F5C58;
   --teal-bg: #E6F3F2;
   --gold: #C88A1E;
+  --gold-text: #855708;
   --gold-bg: #FBF2DE;
 
   /* Chart tokens for R/theme.R */
@@ -125,7 +126,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--gold-text);
   outline-offset: 3px;
 }
 
@@ -515,7 +516,7 @@ mark.search-match,
 
 .pillar-gold .pillar-count,
 .pillar-gold .pillar-cta {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .pillar-gold:hover {
@@ -600,6 +601,13 @@ mark.search-match,
   font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.home-about-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
 }
 
 /* Top-level & chapter headings */
@@ -1139,8 +1147,8 @@ button.glossary.is-open .def {
 
 .glossary-jump a:hover {
   background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--card);
+  border-color: var(--gold-text);
+  color: var(--ink);
 }
 
 .glossary-group {

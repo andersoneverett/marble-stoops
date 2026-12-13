@@ -97,6 +97,8 @@ format:
                 if (btn !== except) {
                   btn.classList.remove("is-open", "align-right");
                   btn.setAttribute("aria-expanded", "false");
+                  var def = btn.querySelector(".def");
+                  if (def) def.hidden = true;
                 }
               });
             }
@@ -110,14 +112,16 @@ format:
               if (event.target.closest(".def")) return;
               var wasOpen = btn.classList.contains("is-open");
               closeGlossaries(btn);
+              var def = btn.querySelector(".def");
               if (wasOpen) {
                 btn.classList.remove("is-open", "align-right");
                 btn.setAttribute("aria-expanded", "false");
+                if (def) def.hidden = true;
               } else {
                 btn.classList.add("is-open");
                 btn.setAttribute("aria-expanded", "true");
-                var def = btn.querySelector(".def");
                 if (def) {
+                  def.hidden = false;
                   var rect = def.getBoundingClientRect();
                   if (rect.right > window.innerWidth - 12) {
                     btn.classList.add("align-right");
@@ -127,7 +131,11 @@ format:
             });
 
             document.addEventListener("keydown", function (event) {
-              if (event.key === "Escape") closeGlossaries(null);
+              if (event.key === "Escape") {
+                var openBtn = document.querySelector("button.glossary.is-open");
+                closeGlossaries(null);
+                if (openBtn) openBtn.focus();
+              }
             });
           });
           </script>
